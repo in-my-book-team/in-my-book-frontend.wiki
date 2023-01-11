@@ -1,6 +1,5 @@
-# Functional Requirements
-## 1. Types of users
-### 1.1 Unauthorized users
+# 1. Types of users
+## 1.1 Unauthorized users
 **Description**: a user who has not passed registration and/or authorization
 **Available functionality:**
 - viewing the main page
@@ -8,9 +7,9 @@
 - authorization
 - viewing the reviews page (search pages)
 - viewing the rooms page (list of rooms)
-### 1.2 Authorized users
-#### **Description**: a user who has been registered and authorized
-#### **Available functionality:**
+## 1.2 Authorized users
+### **Description**: a user who has been registered and authorized
+### **Available functionality:**
 - functionality available to unauthorized users
 - visit personal profile page
 - edit personal info
@@ -24,10 +23,10 @@
 - the ability to rate another user's review (+ or -)
 - log out
 
-## 2. User application
-### 2.1 Home page
+# 2. User application
+## 2.1 Home page
 (Root URL)
-#### 2.1.1 Header
+### 2.1.1 Header
 Requirements:
 
 - header is sticky
@@ -45,12 +44,12 @@ Nested components:
 - Summaries
 - Profile page (dropdown with Profile, Settings, Sign out)
 
-#### 2.1.2 Main
+### 2.1.2 Main
 - project name
 - description
 - anchor link to About us (with the arrow) - scrolls to the About us section by clicking
 
-#### 2.1.3 About us
+### 2.1.3 About us
 - Blocks describing the main functionality of the application
   1) Join
       - section name
@@ -71,7 +70,7 @@ Nested components:
       - description
       - button
         - **all types of users** - link to the Rooms page
-#### 2.1.4 Our Heroes
+### 2.1.4 Our Heroes
 - blocks with information about the developers of the app
   - photo
   - first & last name
@@ -83,15 +82,15 @@ Nested components:
 - logo
 - _link to the github repository_ - ?
 
-### 2.2 Registration and Authorization page
-#### 2.2.1 Header
+## 2.2 Registration and Authorization page
+### 2.2.1 Header
 - link to header requirements
-#### 2.2.2 Logo _(or just the name of app)_
-#### 2.2.3 Page name
-#### 2.2.4 Registration form
+### 2.2.2 Logo _(or just the name of app)_
+### 2.2.3 Page name
+### 2.2.4 Registration form
 - nickname input
 - email input
 - password input
 - password confirmation
 - confirmation button
-#### 2.2.5 Link to the authorization page
+### 2.2.5 Link to the authorization page
