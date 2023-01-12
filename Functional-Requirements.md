@@ -88,9 +88,39 @@ Nested components:
 ### 2.2.2 Logo _(or just the name of app)_
 ### 2.2.3 Page name
 ### 2.2.4 Registration form
-- nickname input
-- email input
-- password input
-- password confirmation
-- confirmation button
+   - nickname input
+   - email input
+   - password input
+   - password confirmation
+   - confirmation button
 ### 2.2.5 Link to the authorization page
+
+## 2.3 Search Books Page
+### 2.3.1 Search Books Top Section
+Nested components:
+1) Sorting Books by:
+   - date
+   - alphabet
+   - rating
+   - author
+   - (number of created rooms) -?
+2) Search Book Input
+
+### 2.3.2 Sidebar. Filter books by genres
+
+### 2.3.3 List of Books
+Block Book. If user click on this block, then open Book Page
+Components:
+   - photo book
+   - name of book
+   - author of book
+   - description book
+   - rating of book (5 star of smth else)
+   - button "View" (or smth else). Open Book Page
+   - button "Add to my shelves". 
+      * Authorization User. Add this book to My Books Collection.
+      * Unauthorized User. Open sign up Page.
+   - count rooms of this book.
+   - list of rooms - ?
+
+## 2.4 Book Page  ...to be continued
