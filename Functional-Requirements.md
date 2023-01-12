@@ -121,6 +121,8 @@ Components:
       * Authorization User. Add this book to My Books Collection.
       * Unauthorized User. Open sign up Page.
    - count rooms of this book.
-   - list of rooms - ?
+   - select list of rooms. - ?
+      * Authorization User. Add this room Page.
+      * Unauthorized User. Open sign up Page.
 
 ## 2.4 Book Page  ...to be continued
