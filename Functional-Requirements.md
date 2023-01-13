@@ -182,3 +182,51 @@ Components:
    4) More book of this author?
       - avatar of book
       - name of book
+
+## 2.5 All rooms page
+### 2.5.1 Header
+- link to header requirements
+### 2.5.2 Page name
+### 2.5.3 Search bar
+The search bar allows you to search by book (author, title) and consists of 2 elements:
+- text field
+- the "Search" action button 
+### 2.5.4 Sorting block
+The sorting block orders the output according to a given criterion and consists of 2 sorting options
+- Date of the meeting 
+- Number of participants
+### 2.5.4 Filtration unit
+The filtering block orders the output according to the specified criterion:
+- my rooms
+### 2.5.5 Room creation button
+- **Authorization User** - opening the room creation form
+- **Unauthorized User** - link to the registration/authorization page.
+
+### 2.5.6 List of rooms
+Each room is a block with information:
+- unique name of the room
+- book cover book
+- title book
+- author
+- number of participants
+- meeting date
+## 2.4 Room page
+### 2.4.1 Header
+- link to header requirements
+### 2.4.2 Block with room information
+Central unit with information about the room:
+- unique name of the room
+- book cover
+- title of the book
+- author of the book
+- number of participants
+- date of the meeting
+### 2.4.3 Block with meeting information
+Block with information about the meeting:
+- date of the meeting
+- name of the day of the week
+- time of the meeting
+- link to the zoom
+### 2.4.4 List of participants
+- participant's avatar 
+- participant's nickname
