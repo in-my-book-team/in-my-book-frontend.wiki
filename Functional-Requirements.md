@@ -98,15 +98,22 @@ Nested components:
 ## 2.3 Search Books Page
 ### 2.3.1 Search Books Top Section
 Nested components:
-1) Sorting Books by:
+1) Select sorting Books by:
    - date
    - alphabet
    - rating
    - author
    - (number of created rooms) -?
-2) Search Book Input
+2) Search Books Input:
+   - search icon
+   - input
+   - search button (disabled if input empty?)
 
 ### 2.3.2 Sidebar. Filter books by genres
+Components:
+   - in top select genre buttons. If users select categoryes, they can see or delete choosen filter
+   - clear all filters
+   - list genres
 
 ### 2.3.3 List of Books
 Block Book. If user click on this block, then open Book Page
@@ -116,13 +123,62 @@ Components:
    - author of book
    - description book
    - rating of book (5 star of smth else)
+   - button "Add to favorites".
+      * Authorization User. Add this book to favorites.
+      * Unauthorized User. Open sign up Page.
    - button "View" (or smth else). Open Book Page
-   - button "Add to my shelves". 
-      * Authorization User. Add this book to My Books Collection.
+   - button "Add to Notes". 
+      * Authorization User. Add this book to My Notes.
       * Unauthorized User. Open sign up Page.
    - count rooms of this book.
-   - select list of rooms. - ?
-      * Authorization User. Add this room Page.
+   - select list of rooms. (avatar room and name) - ?
+      * Authorization User. Open this room Page.
       * Unauthorized User. Open sign up Page.
 
-## 2.4 Book Page  ...to be continued
+## 2.4 Book Page
+### 2.4.1 Book info:
+   - photo book
+   - name of book
+   - author of book
+   - description book
+   - button "Add to favorites".
+      * Authorization User. Add this book to favorites.
+      * Unauthorized User. Open sign up Page.
+   - button "Add to Notes". 
+      * Authorization User. Add this book to My Notes.
+      * Unauthorized User. Open sign up Page.
+### 2.4.2 Book Rooms Info:
+   1) Header name block
+   2) List rooms:
+      - avatar room
+      - name of room
+      - sammary of room
+      - button "Learn more" (or smth else)
+         * Authorization User. Open this room Page.
+         * Unauthorized User. Open sign up Page.
+### 2.4.3 Reviews:
+Components:
+   1) Rating 5 stars (or enything else). User can rate the book [0-5]
+         * Authorization User. Add user rating.
+         * Unauthorized User. Open sign up Page.
+   2) Write reviews button.
+         * Authorization User. Open Reviews Modal.
+            - avatar book
+            - name of book
+            - author of book
+            - textarea to comment
+            - is this reviews have a spoiler (true/false)
+            - button "Add"
+         * Unauthorized User. Open sign up Page.
+   3) Community Reviews. User can see only few comments, maybe 5 or more?
+      - avatar user
+      - nickname user
+      - date of review
+      - count of community's like and dislike. User can click "like" or"dislike"
+         * Authorization User. Add like or dislike.
+         * Unauthorized User. Open sign up Page.
+      - comment. If this comment is marked as a spoiler user can read it if clicks on "Read spoiler" button
+      - button "Read more reviews". Adds more community's review to this list.
+   4) More book of this author?
+      - avatar of book
+      - name of book
