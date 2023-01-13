@@ -97,7 +97,7 @@ Nested components:
 
 ## 2.3 Search Books Page
 ### 2.3.1 [Header](#211-header)
-### 2.3.2 Search Books Top Section
+### 2.3.2 Search Books Search Bar Section
 Nested components:
 1) Select sorting Books by:
    - date (oldest | newest)
@@ -113,80 +113,124 @@ Nested components:
    - search button (disabled if input empty?)
       - on click - re-requests search with input value
    - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
+3) Select Number of search results per page
+  - block with buttons with available search results per page: 10/20/30/show all
+    - 10 results by default
+    - if results is less or equal 10 - don't show this block
 
-### 2.3.3 Sidebar. Filter books by genres
-Components:
-   - in top select genre buttons. If users select categoryes, they can see or delete choosen filter
-   - clear all filters
-   - list genres
-
-### 2.3.3 List of Books
-Block Book. If user click on this block, then open Book Page
-Components:
-   - photo book
-   - name of book
-   - author of book
-   - description book
-   - rating of book (5 star of smth else)
-   - button "Add to favorites".
-      * Authorization User. Add this book to favorites.
-      * Unauthorized User. Open sign up Page.
-   - button "View" (or smth else). Open Book Page
-   - button "Add to Notes". 
-      * Authorization User. Add this book to My Notes.
-      * Unauthorized User. Open sign up Page.
-   - count rooms of this book.
-   - select list of rooms. (avatar room and name) - ?
-      * Authorization User. Open this room Page.
-      * Unauthorized User. Open sign up Page.
+### 2.3.3 Search Results Section
+- List of books components
+- Book Component 
+   - on click open Book Page (link)
+   - contains:
+     - cover of book
+     - name of book
+     - author of book
+     - description of book
+     - rating of book
+       - value from 0 to 5
+       - show average rating from all user's ratings of this book
+     - button "Add to favorites".
+        * Authorized User. 
+          - Add this book to favorites.
+        * Unauthorized User. 
+          - Open sign up Page.
+     - button "View". 
+        - Open Book Page
+     - button "Add Note". 
+        * Authorized User. 
+          - redirect to My Notes page for this book
+        * Unauthorized User. 
+          - Open sign up Page.
+     - count of available rooms of this book.
+       - if there is no available rooms for this book - show block with link to creating room for this book
+          * Authorized User. 
+            - redirect to rooms page for this book
+          * Unauthorized User. 
+            - Open sign up Page.
+     - select list of rooms. (avatar room and name) - ?
+        * Authorized User. 
+          - Open this room Page.
+        * Unauthorized User. 
+          - Open sign up Page.
 
 ## 2.4 Book Page
 ### 2.4.1 Book info:
-   - photo book
+   - cover of book
    - name of book
    - author of book
-   - description book
+   - description of book
    - button "Add to favorites".
-      * Authorization User. Add this book to favorites.
-      * Unauthorized User. Open sign up Page.
+      * Authorized User. 
+        - Add this book to favorites.
+      * Unauthorized User. 
+        - Open sign up Page.
    - button "Add to Notes". 
-      * Authorization User. Add this book to My Notes.
-      * Unauthorized User. Open sign up Page.
+      * Authorized User. 
+        - redirect to My Notes page for this book.
+      * Unauthorized User. 
+        - Open sign up Page.
 ### 2.4.2 Book Rooms Info:
-   1) Header name block
-   2) List rooms:
-      - avatar room
+   1) Title
+   2) List of rooms:
+      - _avatar of room_ - ?
       - name of room
-      - sammary of room
-      - button "Learn more" (or smth else)
-         * Authorization User. Open this room Page.
-         * Unauthorized User. Open sign up Page.
-### 2.4.3 Reviews:
+      - summary of room
+      - button "Learn more"
+        * Authorized User. 
+          - redirect to selected room page.
+        * Unauthorized User. 
+          - Open sign up Page.
+### 2.4.3 More books of this Author button
+  - on click - redirect to the search with author applied to input
+### 2.4.4 Reviews:
 Components:
-   1) Rating 5 stars (or enything else). User can rate the book [0-5]
-         * Authorization User. Add user rating.
-         * Unauthorized User. Open sign up Page.
-   2) Write reviews button.
-         * Authorization User. Open Reviews Modal.
-            - avatar book
-            - name of book
-            - author of book
-            - textarea to comment
-            - is this reviews have a spoiler (true/false)
-            - button "Add"
-         * Unauthorized User. Open sign up Page.
-   3) Community Reviews. User can see only few comments, maybe 5 or more?
-      - avatar user
-      - nickname user
-      - date of review
-      - count of community's like and dislike. User can click "like" or"dislike"
-         * Authorization User. Add like or dislike.
-         * Unauthorized User. Open sign up Page.
-      - comment. If this comment is marked as a spoiler user can read it if clicks on "Read spoiler" button
-      - button "Read more reviews". Adds more community's review to this list.
-   4) More book of this author?
-      - avatar of book
-      - name of book
+   1) Average Rating
+   2) Write review button.
+       * Authorized User. 
+         - Add review button.
+           - on click - show review form
+             - rating - from 0 to 5
+             - textarea with review
+             - is this reviews have a spoiler (true/false)
+             - submit button (send POST request to BE)
+               - on submit succeed - success alert
+               - on any request failure - error alert
+             - cancel button (hide review form)
+       * Unauthorized User. 
+         - Open sign up Page.
+   3) Reviews.
+      - User can see only 10 reviews
+      - load more reviews on scroll to bottom
+      - Review Component:
+        - user's avatar
+        - nickname
+        - date of review sent
+        - like/dislike icons, count of community's like and dislike. 
+         * Authorization User. 
+           - click like or dislike.
+             - on click 
+               - color of icon changes
+               - if clicks the opposite icon
+                 - color of previously selected icon sets to default 
+                 - count of previously selected likes/dislikes decrements
+                 - count of selected likes/dislikes increments
+                 - color of selected icon changes
+               - count of likes/dislikes increments
+               - if clicks the same icon once again
+                 - color sets to default 
+                 - count of likes/dislikes decrements
+         * Unauthorized User. 
+           - Open sign up Page.
+      - review's description
+        - if description lines count is more than 10 - show 'read more' button and hide all content below
+        - if marked as a spoiler 
+          - user sees "Read spoiler" button
+          - content is hidden
+          - on click - show content
+      - if user left review on this book before
+        - display their review on the top
+        - highlight review with background
 
 ## 2.5 All rooms page
 ### 2.5.1 Header
