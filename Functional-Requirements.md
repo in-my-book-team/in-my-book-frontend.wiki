@@ -96,7 +96,7 @@ Nested components:
 ### 2.2.5 Link to the authorization page
 
 ## 2.3 Search Books Page
-### 2.3.1 [[Header|#211-header]]
+### 2.3.1 [Header](#211-header)
 ### 2.3.2 Search Books Top Section
 Nested components:
 1) Select sorting Books by:
