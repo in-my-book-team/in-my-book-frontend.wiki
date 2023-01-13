@@ -96,20 +96,25 @@ Nested components:
 ### 2.2.5 Link to the authorization page
 
 ## 2.3 Search Books Page
-### 2.3.1 Search Books Top Section
+### 2.3.1 Header
+### 2.3.2 Search Books Top Section
 Nested components:
 1) Select sorting Books by:
-   - date
+   - date (oldest | newest)
    - alphabet
-   - rating
-   - author
-   - (number of created rooms) -?
+      - name (A-Z | Z-A)
+      - author (A-Z | Z-A)
+   - rating (asc | desc)
+   -_ (number of created rooms) _-?
 2) Search Books Input:
+   - should perform search both by authors and book names
    - search icon
    - input
    - search button (disabled if input empty?)
+      - on click - re-requests search with input value
+   - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
 
-### 2.3.2 Sidebar. Filter books by genres
+### 2.3.3 Sidebar. Filter books by genres
 Components:
    - in top select genre buttons. If users select categoryes, they can see or delete choosen filter
    - clear all filters
