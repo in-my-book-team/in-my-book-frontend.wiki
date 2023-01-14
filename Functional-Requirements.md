@@ -259,10 +259,10 @@ Each room is a block with information:
 - author
 - number of participants
 - meeting date
-## 2.4 Room page
-### 2.4.1 Header
+## 2.6 Room page
+### 2.6.1 Header
 - link to header requirements
-### 2.4.2 Block with room information
+### 2.6.2 Block with room information
 Central unit with information about the room:
 - unique name of the room
 - book cover
@@ -270,12 +270,12 @@ Central unit with information about the room:
 - author of the book
 - number of participants
 - date of the meeting
-### 2.4.3 Block with meeting information
+### 2.6.3 Block with meeting information
 Block with information about the meeting:
 - date of the meeting
 - name of the day of the week
 - time of the meeting
 - link to the zoom
-### 2.4.4 List of participants
+### 2.6.4 List of participants
 - participant's avatar 
 - participant's nickname
