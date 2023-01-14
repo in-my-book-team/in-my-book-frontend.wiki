@@ -5,8 +5,8 @@
 - viewing the main page
 - registration
 - authorization
-- viewing the reviews page (search pages)
-- viewing the rooms page (list of rooms)
+- viewing the [search books page](#23-search-books-page)
+- viewing the [rooms page](#25-all-rooms-page)
 ## 1.2 Authorized users
 ### **Description**: a user who has been registered and authorized
 ### **Available functionality:**
@@ -15,12 +15,12 @@
 - edit personal info
 - visit personal notes page (summary)
 - view a specific room (accessible to the user)
-- the ability to be added as a member of the room (accessible to the user)
+- the ability to be added as a member of the room
 - the ability to create/edit/delete a room
-- add a review of a book on the reviews page (search page)
+- add a review of a book on the [book page](#24-book-page)
 - rate the book (0-5 stars)
 - add the book to favorites
-- the ability to rate another user's review (+ or -)
+- the ability to like or dislike another user's review
 - log out
 
 # 2. User application
@@ -34,7 +34,7 @@ Requirements:
 Nested components:
 1) Unauthorized User:
 - Logo + app name
-- Reviews (Search)
+- Search Books
 - Rooms
 - Sign up / Sign in
 2) Authorized User:
@@ -42,7 +42,7 @@ Nested components:
 - Reviews (Search)
 - Rooms
 - Summaries
-- Profile page (dropdown with Profile, Settings, Sign out)
+- Profile page (dropdown with Favorite Books, Profile, Settings, Sign out)
 
 ### 2.1.2 Main
 - project name
@@ -63,7 +63,7 @@ Nested components:
       - icon
       - description
       - button
-        - **all types of users** - link to the reviews (search) page
+        - **all types of users** - link to the Search Books page
   3) Have fun
       - section name
       - icon
@@ -82,18 +82,46 @@ Nested components:
 - logo
 - _link to the github repository_ - ?
 
-## 2.2 Registration and Authorization page
-### 2.2.1 Header
-- link to header requirements
-### 2.2.2 Logo _(or just the name of app)_
-### 2.2.3 Page name
-### 2.2.4 Registration form
+## 2.2 Sign up page
+### 2.2.1 [Header](#211-header)
+### 2.2.2 Page name
+### 2.2.3 Sign up form
    - nickname input
+     - should be unique. <br/> if account with this nickname already exists - show an error text below input and set border color of input to red
+   - email input
+     - should be unique. <br/> if account with this email already exists - show an error text below input and set border color of input to red
+   - password input
+     - Minimum eight characters, at least one letter, one number and one special character <br/> if password doesn't meet requirements - show an error text below input and set border color of input to red
+   - password confirmation input
+     - the password must match the value entered by the user in **password input** <br/> if password doesn't match the previous one - show an error text below input and set border color of input to red
+   - submit button
+     - on click 
+       - send confirmation letter to user's email to confirm registration
+       - hide registration form
+       - show a text "please confirm your email, we've sent you a letter", with a **link to mail provider**
+       <br/> e.g. if user had been registered with `@gmail.com` domain, show the `https://mail.google.com/` link below
+       - when user confirm their registration - redirect to the Profile Page
+### 2.2.5 Link to the Sign In page
+- on click - redirect to Sign In page
+
+## 2.2 Sign In page
+### 2.2.1 [Header](#211-header)
+### 2.2.2 Page name
+### 2.2.3 Sign in form
    - email input
    - password input
-   - password confirmation
-   - confirmation button
-### 2.2.5 Link to the authorization page
+   - submit button
+     - on click 
+       - send login request to the server
+         - if there is account with this email and password is correct
+           - redirect to Profile Page
+         - if there is no account with the entered email address
+           - show an error text below input and set border color of input to red
+         - if password is incorrect
+           - show an error text below input and set border color of input to red
+
+### 2.2.5 Link to the Sign Up page
+- on click - redirect to Sign Up page
 
 ## 2.3 Search Books Page
 ### 2.3.1 [Header](#211-header)
