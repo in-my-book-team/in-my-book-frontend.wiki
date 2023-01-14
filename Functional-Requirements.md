@@ -97,7 +97,7 @@ Nested components:
 
 ## 2.3 Search Books Page
 ### 2.3.1 [Header](#211-header)
-### 2.3.2 Search Books Search Bar Section
+### 2.3.2 Search Books Search Bar Component
 Nested components:
 1) Select sorting Books by:
    - date (oldest | newest)
@@ -119,9 +119,9 @@ Nested components:
     - if results is less or equal 10 - don't show this block
 
 ### 2.3.3 Search Results Section
-- List of books components
+- List of books components 
 - Book Component 
-   - on click open Book Page (link)
+   - on click open [Book Page](#24-book-page)
    - contains:
      - cover of book
      - name of book
@@ -155,7 +155,8 @@ Nested components:
           - Open sign up Page.
 
 ## 2.4 Book Page
-### 2.4.1 Book info:
+### 2.4.1 [Header](#211-header)
+### 2.4.2 Book info:
    - cover of book
    - name of book
    - author of book
@@ -170,7 +171,7 @@ Nested components:
         - redirect to My Notes page for this book.
       * Unauthorized User. 
         - Open sign up Page.
-### 2.4.2 Book Rooms Info:
+### 2.4.3 Book Rooms Info:
    1) Title
    2) List of rooms:
       - _avatar of room_ - ?
@@ -181,9 +182,9 @@ Nested components:
           - redirect to selected room page.
         * Unauthorized User. 
           - Open sign up Page.
-### 2.4.3 More books of this Author button
+### 2.4.4 More books of this Author button
   - on click - redirect to the search with author applied to input
-### 2.4.4 Reviews:
+### 2.4.5 Reviews:
 Components:
    1) Average Rating
    2) Write review button.
@@ -233,49 +234,89 @@ Components:
         - highlight review with background
 
 ## 2.5 All rooms page
-### 2.5.1 Header
-- link to header requirements
+### 2.5.1 [Header](#211-header)
 ### 2.5.2 Page name
-### 2.5.3 Search bar
-The search bar allows you to search by book (author, title) and consists of 2 elements:
-- text field
-- the "Search" action button 
-### 2.5.4 Sorting block
-The sorting block orders the output according to a given criterion and consists of 2 sorting options
-- Date of the meeting 
-- Number of participants
-### 2.5.4 Filtration unit
+### 2.5.3 Search Rooms Search Bar Section
+Nested components:
+1) Select sorting Rooms by:
+  - Date of the meeting 
+  - Number of participants
+2) Search Books Input:
+   - should perform search both by authors and book names
+   - should perform search by room name
+   - search icon
+   - input
+   - search button (disabled if input empty?)
+      - on click - re-requests search with input value
+   - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
+3) Select Number of search results per page
+  - block with buttons with available search results per page: 10/20/30/show all
+    - 10 results by default
+    - if results is less or equal 10 - don't show this block
+4) Filtration unit
 The filtering block orders the output according to the specified criterion:
-- my rooms
-### 2.5.5 Room creation button
-- **Authorization User** - opening the room creation form
-- **Unauthorized User** - link to the registration/authorization page.
+  - my rooms
+### 2.5.4 Room creation button
+- **Authorized User** 
+  - on click - open the room creation form
+    <br/> **Fields:**
+    - unique name of the room
+    - title of the book (book with proper ISBN loaded)
+    - add participants button
+      - on click - show user search input (by unique nickname)
+        - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
+        - if no users found - show "No users with this nickname were found"
+        - if user is found - show checkbox
+          - on click - set checkbox to "checked" state
+        - apply button
+           - on click - hide search input and apply selected users to list of participants
+        - cancel button 
+           - on click - hide search input without applying selected users to list of participants
+    - date of the meeting (input with type=date)
+    - private room switch
+    - disclaimer (if you set your room to private - users have to send join requests, and they aren't able to join your room themselves)
+    - submit button (send POST request to BE)
+      - on submit succeed - success alert
+      - on any request failure - error alert
+- **Unauthorized User** 
+  - link to the registration/authorization page.
 
 ### 2.5.6 List of rooms
-Each room is a block with information:
+Each room is a component with the following information:
 - unique name of the room
-- book cover book
-- title book
-- author
+- book cover
+- book name
+- author name
 - number of participants
 - meeting date
+- if room is private
+  - show "Request Join" button
+    - on click 
+      - **Authorized User** 
+        - send join request to the room owner
+        - show success alert
+        - button is changed to "Cancel Request"
+          - on click 
+            - delete sent request
+            - show success alert
+            - button is changed to "Request Join"
+      - **Unauthorized User** 
+        - link to the registration/authorization page.
+
 ## 2.6 Room page
-### 2.6.1 Header
-- link to header requirements
+### 2.6.1 [Header](#211-header)
 ### 2.6.2 Block with room information
-Central unit with information about the room:
 - unique name of the room
 - book cover
 - title of the book
 - author of the book
-- number of participants
-- date of the meeting
 ### 2.6.3 Block with meeting information
 Block with information about the meeting:
 - date of the meeting
 - name of the day of the week
-- time of the meeting
+- time of the meeting (according user's timezone)
 - link to the zoom
 ### 2.6.4 List of participants
+- total number of participants
 - participant's avatar 
 - participant's nickname
