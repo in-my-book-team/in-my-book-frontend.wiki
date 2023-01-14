@@ -110,13 +110,14 @@ Nested components:
    - should perform search both by authors and book names
    - search icon
    - input
-   - search button (disabled if input empty?)
+   - search button
+      - disabled if input empty
       - on click - re-requests search with input value
    - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
 3) Select Number of search results per page
   - block with buttons with available search results per page: 10/20/30/show all
     - 10 results by default
-    - if results is less or equal 10 - don't show this block
+    - if results total count is less or equal 10 - don't show this block
 
 ### 2.3.3 Search Results Section
 - List of books components 
@@ -246,13 +247,14 @@ Nested components:
    - should perform search by room name
    - search icon
    - input
-   - search button (disabled if input empty?)
+   - search button 
+      - disabled if input empty
       - on click - re-requests search with input value
    - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
 3) Select Number of search results per page
   - block with buttons with available search results per page: 10/20/30/show all
     - 10 results by default
-    - if results is less or equal 10 - don't show this block
+    - if results total count is less or equal 10 - don't show this block
 4) Filtration unit
 The filtering block orders the output according to the specified criterion:
   - my rooms
