@@ -341,19 +341,50 @@ Each room is a component with the following information:
 ### 2.6.1 [Header](#211-header)
 ### 2.6.2 Block with room information
 - unique name of the room
+  - Owner of room has edit button
+    - on click - open edit form of name of the room
 - book cover
 - title of the book
 - author of the book
 ### 2.6.3 Block with meeting information
 Block with information about the meeting:
 - date of the meeting
+  - Owner of room has edit button
+    - on click - open edit form of name of the room
 - name of the day of the week
 - time of the meeting (according user's timezone)
+  - Owner of room has edit button
+    - on click - open edit form of time of the meeting
 - link to the zoom
+  - Owner of room has edit button
+    - on click - open edit form of link to the zoom
 ### 2.6.4 List of participants
 - total number of participants
-- participant's avatar 
-- participant's nickname
+- Membership requests block only for owner of room
+  - List af user wanted to join club
+    - user's avatar
+    - user's nickname
+    - Add button
+      - on click - add user to member
+    - Remove user button
+      - on click - remove user from Membership requests list
+- Add new members block only for owner of room
+  - search bar component:
+    - input
+      - Search members by name
+    - search button
+    - user search results list component:
+      - user's avatar
+      - user's nickname
+      - Add button
+        - on click - add user to member
+          - if user already add to room 'Add button' is not active
+- participants component
+  - participant's avatar 
+  - participant's nickname
+  - for owner of room:
+    - Remove user button
+      - on click - remove user from Membership list
 
 ## 2.7 Favorite books page
 Available only for **Authorized users**
@@ -385,3 +416,47 @@ Book list which user added to favorites
             - redirect to rooms page for this book
      - select list of rooms. (avatar room and name) - ?
           - Open this room Page.
+## 2.8 User Notes Page
+Requirements:
+- Only available to authorized users
+- The page is private
+- Notes are not visible to other users
+
+### 2.8.1 [Header](#211-header)
+### 2.8.2 Page name
+### 2.8.3 [Books Search Bar Component](#232-search-books-search-bar-component)
+- Search Results Section 
+  - Search Results Section is displayed if the user searched for a book and contains the following components
+    - List of books components
+    - Book Component: 
+      - cover of book
+      - name of book
+      - author of book
+      - description of book
+      - rating of book
+        - value from 0 to 5
+        - show average rating from all user's ratings of this book
+      - button "Add Note" 
+        - on click - show Note form
+          - textarea with Note
+          - submit button (send POST request to BE)
+            - on submit succeed - success alert
+          - on any request failure - error alert
+            - cancel button (hide review form)
+### 2.8.4 All Books with Notes component
+- User can see only 10 Books with Notes
+- load more Books with Notes on scroll to bottom
+
+- Book with Note component contains:
+  - cover of book
+  - name of book
+  - author of book
+  - description of book
+  - rating of book
+  - date the Note was posted
+  - Note's description
+    - Has edit button
+      - on click - open edit description form
+  - button "Add new Note" 
+    - on click - show Add Note form
+      - New Note for same book shows under old Note
