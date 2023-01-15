@@ -104,10 +104,10 @@ Nested components:
 ### 2.2.5 Link to the Sign In page
 - on click - redirect to Sign In page
 
-## 2.2 Sign In page
-### 2.2.1 [Header](#211-header)
-### 2.2.2 Page name
-### 2.2.3 Sign in form
+## 2.3 Sign In page
+### 2.3.1 [Header](#211-header)
+### 2.3.2 Page name
+### 2.3.3 Sign in form
    - email input
    - password input
    - submit button
@@ -120,12 +120,12 @@ Nested components:
          - if password is incorrect
            - show an error text below input and set border color of input to red
 
-### 2.2.5 Link to the Sign Up page
+### 2.3.5 Link to the Sign Up page
 - on click - redirect to Sign Up page
 
-## 2.3 Search Books Page
-### 2.3.1 [Header](#211-header)
-### 2.3.2 Search Books Search Bar Component
+## 2.4 Search Books Page
+### 2.4.1 [Header](#211-header)
+### 2.4.2 Search Books Search Bar Component
 Nested components:
 1) Select sorting Books by:
    - date (oldest | newest)
@@ -147,7 +147,7 @@ Nested components:
     - 10 results by default
     - if results total count is less or equal 10 - don't show this block
 
-### 2.3.3 Search Results Section
+### 2.4.3 Search Results Section
 - List of books components 
 - Book Component 
    - on click open [Book Page](#24-book-page)
@@ -159,18 +159,15 @@ Nested components:
      - rating of book
        - value from 0 to 5
        - show average rating from all user's ratings of this book
-     - button "Add to favorites".
-        * Authorized User. 
-          - Add this book to favorites.
+     - button "Add to favorites"/"Remove from favorites"
+        * Authorized User.             
+          - on click
+            - Add/Remove this book from favorites.
+            - set button to "Remove from favorites"/"Add to favorites"
         * Unauthorized User. 
           - Open sign up Page.
      - button "View". 
         - Open Book Page
-     - button "Add Note". 
-        * Authorized User. 
-          - redirect to My Notes page for this book
-        * Unauthorized User. 
-          - Open sign up Page.
      - count of available rooms of this book.
        - if there is no available rooms for this book - show block with link to creating room for this book
           * Authorized User. 
@@ -183,28 +180,33 @@ Nested components:
         * Unauthorized User. 
           - Open sign up Page.
 
-## 2.4 Book Page
-### 2.4.1 [Header](#211-header)
-### 2.4.2 Book info:
+## 2.5 Book Page
+### 2.5.1 [Header](#211-header)
+### 2.5.2 Book info:
    - cover of book
    - name of book
    - author of book
    - description of book
-   - button "Add to favorites".
-      * Authorized User. 
-        - on click
-          - Add this book to favorites.
-            - on clicking again
-              - Remove this book from favorites.
-              - set button to "Add to favorites"
+   - button "Add to favorites"/"Remove from favorites".
+      * Authorized User
+       - on click
+          - Add/Remove this book from favorites.
+          - set button to "Remove from favorites"/"Add to favorites"
       * Unauthorized User. 
         - Open sign up Page.
-   - button "Add Notes". 
-      * Authorized User. 
-        - redirect to My Notes page for this book.
-      * Unauthorized User. 
-        - Open sign up Page.
-### 2.4.3 Book Rooms Info:
+   - button "Add Note". 
+        * Authorized User.
+          - on click - show Add Note form (modal window)
+            - textarea with Note
+            - submit button (send POST request to BE)
+              - on submit succeed 
+                - success alert
+                - redirect to My Notes page for this book
+              - on any request failure - error alert
+            - cancel button (close modal window)
+        * Unauthorized User. 
+          - Open sign up Page.
+### 2.5.3 Book Rooms Info:
    1) Title
    2) List of rooms:
       - _avatar of room_ - ?
@@ -215,9 +217,9 @@ Nested components:
           - redirect to selected room page.
         * Unauthorized User. 
           - Open sign up Page.
-### 2.4.4 More books of this Author button
+### 2.5.4 More books of this Author button
   - on click - redirect to the search with author applied to input
-### 2.4.5 Reviews:
+### 2.5.5 Reviews:
 Components:
    1) Average Rating
    2) Write review button.
@@ -266,10 +268,10 @@ Components:
         - display their review on the top
         - highlight review with background
 
-## 2.5 All rooms page
-### 2.5.1 [Header](#211-header)
-### 2.5.2 Page name
-### 2.5.3 Search Rooms Search Bar Section
+## 2.6 All rooms page
+### 2.6.1 [Header](#211-header)
+### 2.6.2 Page name
+### 2.6.3 Search Rooms Search Bar Section
 Nested components:
 1) Select sorting Rooms by:
   - Date of the meeting 
@@ -290,7 +292,7 @@ Nested components:
 4) Filtration unit
 The filtering block orders the output according to the specified criterion:
   - my rooms
-### 2.5.4 Room creation button
+### 2.6.4 Room creation button
 - **Authorized User** 
   - on click - open the room creation form
     <br/> **Fields:**
@@ -315,7 +317,7 @@ The filtering block orders the output according to the specified criterion:
 - **Unauthorized User** 
   - link to the registration/authorization page.
 
-### 2.5.6 List of rooms
+### 2.6.5 List of rooms
 Each room is a component with the following information:
 - unique name of the room
 - book cover
@@ -337,16 +339,16 @@ Each room is a component with the following information:
       - **Unauthorized User** 
         - link to the registration/authorization page.
 
-## 2.6 Room page
-### 2.6.1 [Header](#211-header)
-### 2.6.2 Block with room information
+## 2.7 Room page
+### 2.7.1 [Header](#211-header)
+### 2.7.2 Block with room information
 - unique name of the room
   - Owner of room has edit button
     - on click - open edit form of name of the room
 - book cover
 - title of the book
 - author of the book
-### 2.6.3 Block with meeting information
+### 2.7.3 Block with meeting information
 Block with information about the meeting:
 - date of the meeting
   - Owner of room has edit button
@@ -358,7 +360,7 @@ Block with information about the meeting:
 - link to the zoom
   - Owner of room has edit button
     - on click - open edit form of link to the zoom
-### 2.6.4 List of participants
+### 2.7.4 List of participants
 - total number of participants
 - Membership requests block only for owner of room
   - List af user wanted to join club
@@ -386,12 +388,13 @@ Block with information about the meeting:
     - Remove user button
       - on click - remove user from Membership list
 
-## 2.7 Favorite books page
-Available only for **Authorized users**
-### 2.7.1 [Header](#211-header)
-### 2.7.2 List of books
+## 2.8 Favorite books page
+- Available only for **Authorized users**
+- The page is private
+### 2.8.1 [Header](#211-header)
+### 2.8.2 List of books
 Book list which user added to favorites
-- ### 2.7.3 Search Results Section
+### 2.8.3 Search Results Section
 - List of books components:
 <br/> Book Component 
    - on click open [Book Page](#24-book-page)
@@ -416,47 +419,98 @@ Book list which user added to favorites
             - redirect to rooms page for this book
      - select list of rooms. (avatar room and name) - ?
           - Open this room Page.
-## 2.8 User Notes Page
+
+## 2.9 User Notes Page
 Requirements:
 - Only available to authorized users
-- The page is private
-- Notes are not visible to other users
-
-### 2.8.1 [Header](#211-header)
-### 2.8.2 Page name
-### 2.8.3 [Books Search Bar Component](#232-search-books-search-bar-component)
-- Search Results Section 
-  - Search Results Section is displayed if the user searched for a book and contains the following components
-    - List of books components
-    - Book Component: 
-      - cover of book
-      - name of book
-      - author of book
-      - description of book
-      - rating of book
-        - value from 0 to 5
-        - show average rating from all user's ratings of this book
-      - button "Add Note" 
-        - on click - show Note form
-          - textarea with Note
-          - submit button (send POST request to BE)
-            - on submit succeed - success alert
-          - on any request failure - error alert
-            - cancel button (hide review form)
-### 2.8.4 All Books with Notes component
-- User can see only 10 Books with Notes
+- The page is private (Notes are not visible to other users)
+### 2.9.1 [Header](#211-header)
+### 2.9.2 Page name
+### 2.9.3 Books Search Bar Component
+- Perform a search among books that already have a note
+### 2.9.4 List of books with notes
+- 10 Books with Notes are displayed per page by default
 - load more Books with Notes on scroll to bottom
-
-- Book with Note component contains:
+- List of books components:
+<br/> Book Component 
+   - on click open [Note Page](#210-note-page)
+   - contains:
+     - cover of book
+     - name of book
+     - author of book
+     - description of book
+     - rating of book
+       - value from 0 to 5
+       - show average rating from all user's ratings of this book
+     - button "Add to favorites"/"Remove from favorites".
+       - on click
+          - Add/Remove this book from favorites.
+          - set button to "Remove from favorites"/"Add to favorites"
+     - total notes count
+     - button "View". 
+        - Open [Note Page](#210-note-page)
+## 2.10 Note Page
+- shows notes for book that user opened
+### 2.10.1 Book Info
+Contains:
   - cover of book
   - name of book
   - author of book
   - description of book
   - rating of book
-  - date the Note was posted
+    - value from 0 to 5
+    - show average rating from all user's ratings of this book
+  - button "Add to favorites"/"Remove from favorites".
+    - on click
+      - Add/Remove this book from favorites.
+      - set button to "Remove from favorites"/"Add to favorites"
+### 2.10.2 Add New Note button
+- on click - show Add Note form (modal window)
+  - note title
+  - textarea with Note
+  - submit button (send POST request to BE)
+    <br/> On click:
+    - validate note title and description fields
+      - if at least one field is empty
+        - set empty field border color to red
+        - show message below the input
+        - if user entered some value to input 
+          - set border color to default
+          - remove message
+    - on submit succeed 
+      - success alert
+      - close modal window
+      - new note is displayed at the bottom of notes list with **creation date**
+      - on any request failure - error alert
+    - cancel button (close modal window)
+### 2.10.3 Notes list
+Displays the list of note components sorted by creation date (from new to old)
+Note component:
+  - Note's title
+  - creation date
   - Note's description
-    - Has edit button
-      - on click - open edit description form
-  - button "Add new Note" 
-    - on click - show Add Note form
-      - New Note for same book shows under old Note
+  - Edit button
+    - on click 
+      - open modal window with note form with filled in data
+        - note title
+        - textarea with Note
+        - submit button (send POST request to BE)
+        <br/> On click:
+           - validate note title and description fields
+             - if at least one field is empty
+               - set empty field border color to red
+               - show message below the input
+               - if user entered some value to input 
+                 - set border color to default
+                 - remove message
+           - on submit succeed 
+             - success alert
+             - close modal window
+             - on any request failure - error alert
+             - update note's title and/or description
+        - cancel button (close modal window)
+  - Delete Note button
+    - on click
+      - show confirm message (modal window)
+        - on cancel - close modal window
+        - on delete - remove note from the list
