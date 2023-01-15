@@ -192,10 +192,14 @@ Nested components:
    - description of book
    - button "Add to favorites".
       * Authorized User. 
-        - Add this book to favorites.
+        - on click
+          - Add this book to favorites.
+            - on clicking again
+              - Remove this book from favorites.
+              - set button to "Add to favorites"
       * Unauthorized User. 
         - Open sign up Page.
-   - button "Add to Notes". 
+   - button "Add Notes". 
       * Authorized User. 
         - redirect to My Notes page for this book.
       * Unauthorized User. 
@@ -350,3 +354,34 @@ Block with information about the meeting:
 - total number of participants
 - participant's avatar 
 - participant's nickname
+
+## 2.7 Favorite books page
+Available only for **Authorized users**
+### 2.7.1 [Header](#211-header)
+### 2.7.2 List of books
+Book list which user added to favorites
+- ### 2.7.3 Search Results Section
+- List of books components:
+<br/> Book Component 
+   - on click open [Book Page](#24-book-page)
+   - contains:
+     - cover of book
+     - name of book
+     - author of book
+     - description of book
+     - rating of book
+       - value from 0 to 5
+       - show average rating from all user's ratings of this book
+     - button "Remove from favorites".
+       - on click
+          - Remove this book from favorites.
+          - set button to "Add to favorites"
+     - button "View". 
+        - Open Book Page
+     - button "Add Note". 
+          - redirect to My Notes page for this book
+     - count of available rooms of this book.
+       - if there is no available rooms for this book - show block with link to creating room for this book
+            - redirect to rooms page for this book
+     - select list of rooms. (avatar room and name) - ?
+          - Open this room Page.
