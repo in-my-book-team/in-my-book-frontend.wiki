@@ -529,34 +529,37 @@ Note component:
 ### 2.11.1 [Header](#211-header)
 ### 2.11.2 Page name
 ### 2.11.3 Profile info
-- nickname input
-  - the field must be filled in by unique user's nickname
-- email input
-  - the field must be filled in by user's email
-- change profile button
-  - on click - modal window opens with change profile info form
-    - fields are filled in with current profile info
-    - nickname input
-      - should be unique.
-        if account with this nickname already exists - show an error text below input and set border color of input to red
-    - password input
-      - icon 'watch' 
-        - on click - show input value
-      - the field must be hidden (replaced by symbol '*') for privacy 
-      - Minimum eight characters, at least one letter, one number and one special character
-      - if password doesn't meet requirements - show an error text below input and set border color of input to red
-    - password confirmation input
-      - icon 'watch' 
-        - on click - show input value
-      - the field must be hidden (replaced by symbol '*') for privacy 
-      - the password must match the value entered by the user in password input
-      - if password doesn't match the value entered in password input - show an error text below input and set border color of input to red
-    - submit button
-      - on click
-        - on submit succeed 
-           - success alert
-           - close modal window
-        - on any request failure - error alert
-        - send the user an email notifying that the data has changed
-    - cancel button
-      - on click - close modal window
+- user's email input
+  - is always disabled (user cannot change email)
+- user's nickname input
+  - on change 
+    - check if nickname is unique
+      - if account with this nickname already exists - show an error text below input and set border color of input to red
+- old password input
+  - icon 'watch' 
+    - on click - show input value
+  - the field must be hidden (replaced by symbol '*') for privacy 
+  - if password doesn't match current user password - show an error text below input and set border color of input to red
+- new password input
+  - icon 'watch' 
+    - on click - show input value
+  - the field must be hidden (replaced by symbol '*') for privacy 
+  - Minimum eight characters, at least one letter, one number and one special character
+  - shouldn't be equal to the old password
+  - if password doesn't meet requirements - show an error text below input and set border color of input to red
+- password confirmation input
+  - icon 'watch' 
+    - on click - show input value
+  - the field must be hidden (replaced by symbol '*') for privacy 
+  - the password must match the value entered by the user in password input
+  - if password doesn't match the value entered in password input - show an error text below input and set border color of input to red
+- save button
+  - disabled by default
+  - on any user info input change 
+    - enable button
+    - on click
+      - on save succeed 
+        - success alert
+        - close modal window
+      - on any request failure - error alert
+      - send the user an email notifying that the data has changed
