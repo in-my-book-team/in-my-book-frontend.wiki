@@ -514,3 +514,36 @@ Note component:
       - show confirm message (modal window)
         - on cancel - close modal window
         - on delete - remove note from the list
+
+## 2.11 My Profile Page 
+- Available only for Authorized users
+- The page is private
+### 2.11.1 [Header](#211-header)
+### 2.11.2 Page name
+### 2.11.3 Profile form 
+- nickname input
+  - the field must be filled in by unique user's nickname
+- email input
+  - the field must be filled in by user's email
+- password input with icon 'watch'
+  - the field must be filled in by symbol (*) for privacy 
+  - on click at icon 'watch' - show real user's password
+- change profile button
+  - on click - modal window opens with filled fields 
+    - nickname input
+      - should be unique.
+        if account with this nickname already exists - show an error text below input and set border color of input to red
+    - password input
+      - Minimum eight characters, at least one letter, one number and one special character
+        if password doesn't meet requirements - show an error text below input and set border color of input to red
+    - password confirmation input
+      - the password must match the value entered by the user in password input
+        if password doesn't match the previous one - show an error text below input and set border color of input to red
+    - submit button
+      - on click
+        - send confirmation letter to user's email to confirm to change profile
+        - hide modal window
+        - success alert
+        - send the user an email notifying that the data has changed
+    - cancel button
+      - on click  - close modal window
