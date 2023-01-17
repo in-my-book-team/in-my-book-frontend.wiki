@@ -541,7 +541,6 @@ Note component:
         if password doesn't match the previous one - show an error text below input and set border color of input to red
     - submit button
       - on click
-        - send confirmation letter to user's email to confirm to change profile
         - hide modal window
         - success alert
         - send the user an email notifying that the data has changed
