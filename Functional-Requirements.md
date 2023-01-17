@@ -528,13 +528,14 @@ Note component:
 - Available only for Authorized users
 ### 2.11.1 [Header](#211-header)
 ### 2.11.2 Page name
-### 2.11.3 Profile form 
+### 2.11.3 Profile info
 - nickname input
   - the field must be filled in by unique user's nickname
 - email input
   - the field must be filled in by user's email
 - change profile button
-  - on click - modal window opens with filled fields 
+  - on click - modal window opens with change profile info form
+    - fields are filled in with current profile info
     - nickname input
       - should be unique.
         if account with this nickname already exists - show an error text below input and set border color of input to red
