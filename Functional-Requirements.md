@@ -305,8 +305,11 @@ The filtering block orders the output according to the specified criterion:
 - **Authorized User** 
   - on click - open the room creation form
     <br/> **Fields:**
-    - unique name of the room
-    - title of the book (book with proper ISBN loaded)
+    - unique name of the room input
+    - title of the book (book with proper ISBN loaded) input
+      - on change
+        - perform search with books title and author
+        - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
     - add participants button
       - on click - show user search input (by unique nickname)
         - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
