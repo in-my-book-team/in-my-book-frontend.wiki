@@ -45,7 +45,9 @@ Nested components:
 - Rooms
 - Notes
 - Favorites icon (on click - redirect to Favorite Books page)
-- Profile page (dropdown with Profile, Sign out)
+- Profile Dropdown with Username
+  - Profile
+  - Sign out
 
 ### 2.1.2 Main
 - project name
