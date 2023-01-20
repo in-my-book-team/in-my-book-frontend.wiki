@@ -189,6 +189,20 @@ Nested components:
         * Unauthorized User. 
           - Open sign up Page.
 
+### 2.4.4 Pagination of Search Result
+* Redraw [Search Results Section](#243-search-results-section) with new page Results
+- Should be drawn if count of Books more then "Select Number of search results per page"
+- Nested components:
+   - button "<<" always open First Page
+   - button "<" open Previous Page
+   - links of number pages.
+      * hover effect
+      * the current page number should be different from other page numbers
+   - button ">" open Next Page
+   - button ">>" always open Last Page
+   - if open First page, buttons "<<" and "<" - disabled.
+   - if open Last page, buttons ">>" and ">" - disabled.
+
 ## 2.5 Book Page
 ### 2.5.1 [Header](#211-header)
 ### 2.5.2 Book info:
@@ -350,6 +364,20 @@ Each room is a component with the following information:
             - button is changed to "Request Join"
       - **Unauthorized User** 
         - link to the registration/authorization page.
+
+### 2.6.6 Pagination of List of rooms
+* Redraw [List of rooms](#265-list-of-rooms) with new page Results
+- Should be drawn if count of Books more then "Select Number of search results per page" (link)
+- Nested components:
+   - button "<<" always open First Page
+   - button "<" open Previous Page
+   - links of number pages.
+      * hover effect
+      * the current page number should be different from other page numbers
+   - button ">" open Next Page
+   - button ">>" always open Last Page
+   - if open First page, buttons "<<" and "<" - disabled.
+   - if open Last page, buttons ">>" and ">" - disabled.
 
 ## 2.7 Room page
 ### 2.7.1 [Header](#211-header)
