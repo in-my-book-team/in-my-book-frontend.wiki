@@ -34,15 +34,16 @@ Requirements:
 Nested components:
 1) Unauthorized User:
 - Logo + app name
-- Search Books
+- Books
 - Rooms
 - Sign up / Sign in
 2) Authorized User:
 - Logo + app name
-- Reviews (Search)
+- Books
 - Rooms
-- Summaries
-- Profile page (dropdown with Favorite Books, Profile, Settings, Sign out)
+- Notes
+- Favorites icon (on click - redirect to Favorite Books page)
+- Profile page (dropdown with Profile, Sign out)
 
 ### 2.1.2 Main
 - project name
