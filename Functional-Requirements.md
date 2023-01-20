@@ -34,11 +34,13 @@ Requirements:
 Nested components:
 1) Unauthorized User:
 - Logo + app name
+- Home
 - Books
 - Rooms
 - Sign up / Sign in
 2) Authorized User:
 - Logo + app name
+- Home
 - Books
 - Rooms
 - Notes
