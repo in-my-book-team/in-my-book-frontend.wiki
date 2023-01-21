@@ -5,8 +5,8 @@
 - viewing the main page
 - registration
 - authorization
-- viewing the [search books page](#23-search-books-page)
-- viewing the [rooms page](#25-all-rooms-page)
+- visit the [search books page](#25-search-books-page)
+- visit the [rooms page](#27-search-rooms-page)
 ## 1.2 Authorized users
 ### **Description**: a user who has been registered and authorized
 ### **Available functionality:**
@@ -17,15 +17,14 @@
 - view a specific room (accessible to the user)
 - the ability to be added as a member of the room
 - the ability to create/edit/delete a room
-- add a review of a book on the [book page](#24-book-page)
+- add a review of a book on the [book page](#26-book-page)
 - rate the book (0-5 stars)
 - add the book to favorites
-- the ability to like or dislike another user's review
+- like or dislike another user's review
 - log out
 
 # 2. User application
-## 2.1 Home page
-(Root URL)
+## 2.1 Common components
 ### 2.1.1 Header
 Requirements:
 
@@ -46,549 +45,527 @@ Nested components:
 - Notes
 - Favorites icon (on click - redirect to Favorite Books page)
 - Profile Dropdown with Username
-  - Profile
+  <br/> Nested components:
+  - [Profile](#212-profile-page)
   - Sign out
+  <br/> Requirements:
+    - on click:
+      - sign user out
+      - redirect to the [Home page](#22-home-page)
 
-### 2.1.2 Main
+### 2.1.2 Inputs:
+#### Nickname
+  - should be unique. 
+  - on change
+    - if account with this nickname already exists - show an error text below input and set border color of input to red
+#### Email
+  - should be unique. 
+  - on change
+    - if account with this email already exists - show an error text below input and set border color of input to red
+#### Password
+  - the field must be hidden (replaced by '*' symbol) for privacy 
+  - Validation:
+    - Minimum eight characters
+    - At least one letter, one number and one special character
+  - Nested components:
+    - show icon 
+      - on click - show input value
+  - if password doesn't meet requirements - show an error text below input and set border color of input to red
+#### Password confirmation
+  - the field must be hidden (replaced by '*' symbol) for privacy 
+  - Validation:
+    - the password must match the value entered by the user in **password input** 
+  - Nested components:
+    - show icon 
+      - on click - show input value
+  - if password doesn't meet requirements - show an error text below input and set border color of input to red
+
+#### Search Books
+   - should perform search both by authors and book names
+   - perform a throttling (search on every key press and show results)
+   - Nested components:
+      - search icon
+      - input
+      - search button
+        - disabled if input empty
+        - on click - re-requests search with input value
+
+### 2.1.3 Buttons
+#### "Add to favorites"/"Remove from favorites" button
+  - **Authorized User**             
+    - on click
+      - Add/Remove this book from favorites.
+      - set button to "Remove from favorites"/"Add to favorites"
+  - **Unauthorized User** 
+    - Open Sign up Page.
+
+#### "Add Note" button
+  - Authorized User.
+    - on click - show Add Note form (modal window)
+      - note title
+      - textarea with Note
+      - submit button (send POST request to BE)
+        <br/> On click:
+        - validate note title and description fields
+          - if at least one field is empty
+            - set empty field border color to red
+            - show message below the input
+            - if user entered some value to input 
+              - set border color to default
+              - remove message
+        - on submit succeed 
+          - success alert
+          - close modal window
+        - on any request failure - error alert
+        - cancel button (close modal window)
+  - Unauthorized User. 
+    - Open sign up Page.
+
+#### Add participants button
+- on click 
+  - show user search input
+  - if no users found - show "No users with this nickname were found"
+  - if user is found - show checkbox
+    - on click - set checkbox to "checked" state
+  - apply button
+    - on click - hide search input and apply selected users to list of participants
+  - cancel button 
+    - on click - hide search input without applying selected users to list of participants
+
+### 2.1.4 Search results components
+#### Results per page
+- 10 results by default
+    - if results total count is less or equal 10 - don't show this block
+- Nested components:
+  - buttons with available search results per page: 
+    - 10/20/30/show all
+
+#### Pagination
+- Should be rendered if count of search results is more then selected [results per page](#results-per-page)
+- Number of pagination items **(results pages)** = *total number of search results* / *number of [results per page](#results-per-page)*
+- Nested components:
+  - first page ("<<") button
+    - disabled if **first** results page is opened
+    - on click 
+      - load **first** results page
+  - previous page ("<") button
+    - disabled if **first** results page is opened
+    - on click 
+      - load **previous** results page
+  - links of page numbers
+    - current page number should be highlighted
+    - on click
+      - load selected results page
+  - next page (">") button
+    - disabled if **last** results page is opened
+    - on click
+      - open **next** results page
+  - last page (">>") button 
+    - disabled if **last** results page is opened
+    - on click
+      - open **last** results page
+
+#### Book Component 
+  - on click 
+    - open [Book Page](#26-book-page)
+  - Nested components:
+    - cover
+    - name
+    - author
+    - description
+    - rating
+      - value from 0 to 5
+      - show average rating from all user's ratings of this book
+    - [favorites button](#214-add-to-favoritesremove-from-favorites-button)
+    - "View" button
+       - Open [Book Page](#26-book-page)
+
+
+
+### 2.1.5 Book page component
+- Nested components:
+  - cover
+  - name
+  - author
+  - description
+  - [favorites button](#add-to-favoritesremove-from-favorites-button)
+  - [add note button](#add-note-button)
+
+### 2.1.6 User component
+Nested components:
+  - avatar
+  - nickname
+
+***
+
+## 2.2 Home page
+Requirements:
+- Route - `/` (root)
+
+Nested Components:
+### 2.2.1 [Header](#211-header)
+### 2.2.2 Static Section
+Nested components:
 - project name
 - description
-- anchor link to About us (with the arrow) - scrolls to the About us section by clicking
 
-### 2.1.3 About us
-- Blocks describing the main functionality of the application
-  1) Join
-      - section name
-      - icon
-      - description 
-      - button
-        - **authorized user** - link to the profile page
-        - **unauthorized user** - link to the registration/authorization page
-  2) Communicate
-      - section name
-      - icon
-      - description
-      - button
-        - **all types of users** - link to the Search Books page
-  3) Have fun
-      - section name
-      - icon
-      - description
-      - button
-        - **all types of users** - link to the Rooms page
-### 2.1.4 Our Heroes
+### 2.2.3 About us
+Nested components: <br/>
+Blocks describing the main functionality of the application
+1) **Join**
+  - section name
+  - icon
+  - description 
+  - button
+    - on click:
+      - **authorized user** - redirect to the profile page
+      - **unauthorized user** - redirect to the registration/authorization page
+2) **Communicate**
+  - section name
+  - icon
+  - description
+  - button
+    - on click:
+      - **all types of users** - redirect to the Search Books page
+3) **Have fun**
+  - section name
+  - icon
+  - description
+  - button
+    - on click:
+      - **all types of users** - redirect to the Rooms page
+
+### 2.2.4 Our Heroes
+Nested components:
 - blocks with information about the developers of the app
   - photo
   - first & last name
   - description
 
-#### 2.1.5 Footer
+#### 2.2.5 Footer
+Nested components:
 - the year of app creation
 - copyright
-- logo
-- _link to the github repository_ - ?
+- link to the github repository
 
-## 2.2 Sign up page
-### 2.2.1 [Header](#211-header)
-### 2.2.2 Page name
-### 2.2.3 Sign up form
-   - nickname input
-     - should be unique. <br/> if account with this nickname already exists - show an error text below input and set border color of input to red
-   - email input
-     - should be unique. <br/> if account with this email already exists - show an error text below input and set border color of input to red
-   - password input
-     - icon 'watch' 
-       - on click - show input value
-     - the field must be hidden (replaced by symbol '*') for privacy 
-     - Minimum eight characters, at least one letter, one number and one special character <br/> if password doesn't meet requirements - show an error text below input and set border color of input to red
-   - password confirmation input
-     - icon 'watch' 
-       - on click - show input value
-     - the field must be hidden (replaced by symbol '*') for privacy 
-     - the password must match the value entered by the user in **password input** <br/> if password doesn't match the previous one - show an error text below input and set border color of input to red
-   - submit button
-     - on click 
-       - send confirmation letter to user's email to confirm registration
-       - hide registration form
-       - show a text "please confirm your email, we've sent you a letter", with a **link to mail provider**
+***
+
+## 2.3 Sign up page
+Used for creating personal accounts using email
+
+Nested components:
+### 2.3.1 [Header](#211-header)
+### 2.3.2 Page title
+### 2.3.3 Sign up form
+Nested components:
+  1) Inputs:
+
+  - [Nickname](#nickname)
+  - [Email](#email)
+  - [Password](#password)
+  - [Password confirmation](#password-confirmation)
+
+  2) Submit button
+  - on click 
+    - send confirmation letter to user's email to confirm registration
+    - hide registration form
+    - show a text with a **link to mail provider**
        <br/> e.g. if user had been registered with `@gmail.com` domain, show the `https://mail.google.com/` link below
-       - when user confirm their registration - redirect to the Profile Page
-### 2.2.5 Link to the Sign In page
+    - when user confirm their registration - redirect to the [Profile Page](LINK)
+  
+### 2.3.5 Link to the Sign In page
 - on click - redirect to Sign In page
 
-## 2.3 Sign In page
-### 2.3.1 [Header](#211-header)
-### 2.3.2 Page name
-### 2.3.3 Sign in form
-   - email input
-   - password input
-      - icon 'watch' 
-        - on click - show input value
-      - the field must be hidden (replaced by symbol '*') for privacy 
-   - submit button
-     - on click 
-       - send login request to the server
-         - if there is account with this email and password is correct
-           - redirect to Profile Page
-         - if there is no account with the entered email address
-           - show an error text below input and set border color of input to red
-         - if password is incorrect
-           - show an error text below input and set border color of input to red
+***
 
-### 2.3.5 Link to the Sign Up page
-- on click - redirect to Sign Up page
+## 2.4 Sign In page
+Used for authorization with email and password
 
-## 2.4 Search Books Page
-### 2.4.1 [Header](#211-header)
-### 2.4.2 Search Books Search Bar Component
 Nested components:
-1) Select sorting Books by:
-   - date (oldest | newest)
-   - alphabet
+### 2.4.1 [Header](#211-header)
+### 2.4.2 Page title
+### 2.4.3 Sign in form
+Nested components:
+1. Inputs
+  - [Email](#email)
+  - [Password](#password)
+2. Submit button
+  - on click 
+    - send `/login` request to the server
+      - if there is account with this email and password is correct
+        - redirect to Profile Page
+      - if there is no account with the entered email address
+        - show an error text below input and set border color of input to red
+3. Link to the Sign Up page
+  - on click - redirect to Sign Up page
+
+***
+
+## 2.5 Search Books Page
+Nested components:
+### 2.5.1 [Header](#211-header)
+### 2.5.2 Search Bar
+Nested components:
+  - [Search input](#search-books)
+  - sorting select:
+    - oldest / newest
+    - alphabet
       - name (A-Z | Z-A)
       - author (A-Z | Z-A)
-   - rating (asc | desc)
-   -_ (number of created rooms) _-?
-2) Search Books Input:
-   - should perform search both by authors and book names
-   - search icon
-   - input
-   - search button
-      - disabled if input empty
-      - on click - re-requests search with input value
-   - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
-3) Select Number of search results per page
-  - block with buttons with available search results per page: 10/20/30/show all
-    - 10 results by default
-    - if results total count is less or equal 10 - don't show this block
+    - rating (asc | desc)
+  - [Results per page](#search-results-per-page)
 
-### 2.4.3 Search Results Section
-- List of books components 
-- Book Component 
-   - on click open [Book Page](#24-book-page)
-   - contains:
-     - cover of book
-     - name of book
-     - author of book
-     - description of book
-     - rating of book
-       - value from 0 to 5
-       - show average rating from all user's ratings of this book
-     - button "Add to favorites"/"Remove from favorites"
-        * Authorized User.             
-          - on click
-            - Add/Remove this book from favorites.
-            - set button to "Remove from favorites"/"Add to favorites"
-        * Unauthorized User. 
-          - Open sign up Page.
-     - button "View". 
-        - Open Book Page
-     - count of available rooms of this book.
-       - if there is no available rooms for this book - show block with link to creating room for this book
-          * Authorized User. 
-            - redirect to rooms page for this book
-          * Unauthorized User. 
-            - Open sign up Page.
-     - select list of rooms. (avatar room and name) - ?
-        * Authorized User. 
-          - Open this room Page.
-        * Unauthorized User. 
-          - Open sign up Page.
+### 2.5.3 Search Results Section
+- List of [books components](#book-component)
 
-### 2.4.4 Pagination of Search Result
-* Redraw [Search Results Section](#243-search-results-section) with new page Results
-- Should be drawn if count of Books more then "Select Number of search results per page"
-- Nested components:
-   - button "<<" always open First Page
-   - button "<" open Previous Page
-   - links of number pages.
-      * hover effect
-      * the current page number should be different from other page numbers
-   - button ">" open Next Page
-   - button ">>" always open Last Page
-   - if open First page, buttons "<<" and "<" - disabled.
-   - if open Last page, buttons ">>" and ">" - disabled.
+***
 
-## 2.5 Book Page
-### 2.5.1 [Header](#211-header)
-### 2.5.2 Book info:
-   - cover of book
-   - name of book
-   - author of book
-   - description of book
-   - button "Add to favorites"/"Remove from favorites".
-      * Authorized User
-       - on click
-          - Add/Remove this book from favorites.
-          - set button to "Remove from favorites"/"Add to favorites"
-      * Unauthorized User. 
-        - Open sign up Page.
-   - button "Add Note". 
-        * Authorized User.
-          - on click - show Add Note form (modal window)
-            - textarea with Note
-            - submit button (send POST request to BE)
-              - on submit succeed 
-                - success alert
-                - redirect to My Notes page for this book
-              - on any request failure - error alert
-            - cancel button (close modal window)
-        * Unauthorized User. 
-          - Open sign up Page.
-### 2.5.3 Book Rooms Info:
-   1) Title
-   2) List of rooms:
-      - _avatar of room_ - ?
-      - name of room
-      - summary of room
-      - button "Learn more"
-        * Authorized User. 
-          - redirect to selected room page.
-        * Unauthorized User. 
-          - Open sign up Page.
-### 2.5.4 More books of this Author button
+## 2.6 Book Page
+### 2.6.1 [Header](#211-header)
+### 2.6.2 [Book info](#215-book-page-component)
+### 2.6.3 Book Rooms Info:
+- count of available rooms of this book.
+  - if there is no available rooms for this book - show "create room" link for this book
+- Link to [Rooms page](#27-search-rooms-page)
+  - on click
+    - **Authorized User**
+      - Open [Rooms page](#27-search-rooms-page) with search by selected book
+    - **Unauthorized User**
+      - Open [Sign up Page](#23-sign-up-page).
+### 2.6.4 More books of this Author button
   - on click - redirect to the search with author applied to input
-### 2.5.5 Reviews:
-Components:
-   1) Average Rating
-   2) Write review button.
-       * Authorized User. 
-         - Add review button.
-           - on click - show review form
-             - rating - from 0 to 5
-             - textarea with review
-             - is this reviews have a spoiler (true/false)
-             - submit button (send POST request to BE)
-               - on submit succeed - success alert
-               - on any request failure - error alert
-             - cancel button (hide review form)
-       * Unauthorized User. 
-         - Open sign up Page.
-   3) Reviews.
-      - User can see only 10 reviews
+### 2.6.5 Reviews:
+Nested components:
+   1) Add review button
+      - on click
+        - **Authorized User**
+          - show **Review form**
+          <br/> Nested components:
+            - rating - from 0 to 5
+            - textarea with review message
+            - spoiler checkmark (true/false)
+            - submit button (send POST request to BE)
+              - on submit succeed - success alert
+              - on any request failure - error alert
+            - cancel button (hide review form)
+        - **Unauthorized User** 
+          - Open sign up Page.
+   2) Reviews list
+      - User can see only 10 reviews by default
       - load more reviews on scroll to bottom
-      - Review Component:
-        - user's avatar
-        - nickname
-        - date of review sent
-        - like/dislike icons, count of community's like and dislike. 
-         * Authorization User. 
-           - click like or dislike.
-             - on click 
-               - color of icon changes
-               - if clicks the opposite icon
-                 - color of previously selected icon sets to default 
-                 - count of previously selected likes/dislikes decrements
-                 - count of selected likes/dislikes increments
-                 - color of selected icon changes
-               - count of likes/dislikes increments
-               - if clicks the same icon once again
-                 - color sets to default 
-                 - count of likes/dislikes decrements
-         * Unauthorized User. 
-           - Open sign up Page.
-      - review's description
-        - if description lines count is more than 10 - show 'read more' button and hide all content below
-        - if marked as a spoiler 
-          - user sees "Read spoiler" button
-          - content is hidden
-          - on click - show content
       - if user left review on this book before
         - display their review on the top
         - highlight review with background
+      - **Review Component**
+      <br/> Nested components:
+        - user's avatar
+        - nickname
+        - date of review sent
+        - count of total likes and dislikes
+        - like/dislike icons
+          - on click
+            - **Authorized user**:
+              - color of icon changes
+              - count of likes/dislikes increments
+              - if clicks the same icon once again
+                - color sets to default 
+                - count of likes/dislikes decrements
+              - if click on the opposite icon
+                - color of previously selected icon sets to default 
+                - count of previously selected likes/dislikes decrements
+                - count of selected likes/dislikes increments
+                - color of selected icon changes
+            - **Unauthorized user**
+              - Open sign up Page
+        - review's description
+          - if description lines count is more than 10 - show 'show more' button and hide all content below
+          - if marked as a spoiler 
+            - user sees "Read spoiler" button
+            - content is hidden
+            - on click - show content
 
-## 2.6 All rooms page
-### 2.6.1 [Header](#211-header)
-### 2.6.2 Page name
-### 2.6.3 Search Rooms Search Bar Section
-Nested components:
-1) Select sorting Rooms by:
-  - Date of the meeting 
-  - Number of participants
-2) Search Books Input:
-   - should perform search both by authors and book names
-   - should perform search by room name
-   - search icon
-   - input
-   - search button 
-      - disabled if input empty
-      - on click - re-requests search with input value
-   - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
-3) Select Number of search results per page
-  - block with buttons with available search results per page: 10/20/30/show all
-    - 10 results by default
-    - if results total count is less or equal 10 - don't show this block
-4) Filtration unit
-The filtering block orders the output according to the specified criterion:
-  - my rooms
-### 2.6.4 Room creation button
-- **Authorized User** 
-  - on click - open the room creation form
-    <br/> **Fields:**
-    - unique name of the room input
-    - title of the book (book with proper ISBN loaded) input
-      - on change
-        - perform search with books title and author
-        - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
-    - add participants button
-      - on click - show user search input (by unique nickname)
-        - _perform a debounce (delay for search request) or throttling (perform a search by every key press and show results)_ - ?
-        - if no users found - show "No users with this nickname were found"
-        - if user is found - show checkbox
-          - on click - set checkbox to "checked" state
-        - apply button
-           - on click - hide search input and apply selected users to list of participants
-        - cancel button 
-           - on click - hide search input without applying selected users to list of participants
-    - date of the meeting (input with type=date)
-    - private room switch
-    - disclaimer (if you set your room to private - users have to send join requests, and they aren't able to join your room themselves)
-    - submit button (send POST request to BE)
-      - on submit succeed - success alert
-      - on any request failure - error alert
-- **Unauthorized User** 
-  - link to the registration/authorization page.
+***
 
-### 2.6.5 List of rooms
-Each room is a component with the following information:
-- unique name of the room
-- book cover
-- book name
-- author name
-- number of participants
-- meeting date
-- if room is private
-  - show "Request Join" button
-    - on click 
-      - **Authorized User** 
-        - send join request to the room owner
-        - show success alert
-        - button is changed to "Cancel Request"
-          - on click 
-            - delete sent request
-            - show success alert
-            - button is changed to "Request Join"
-      - **Unauthorized User** 
-        - link to the registration/authorization page.
-
-### 2.6.6 Pagination of List of rooms
-* Redraw [List of rooms](#265-list-of-rooms) with new page Results
-- Should be drawn if count of Books more then "Select Number of search results per page" (link)
-- Nested components:
-   - button "<<" always open First Page
-   - button "<" open Previous Page
-   - links of number pages.
-      * hover effect
-      * the current page number should be different from other page numbers
-   - button ">" open Next Page
-   - button ">>" always open Last Page
-   - if open First page, buttons "<<" and "<" - disabled.
-   - if open Last page, buttons ">>" and ">" - disabled.
-
-## 2.7 Room page
+## 2.7 Search Rooms page
 ### 2.7.1 [Header](#211-header)
-### 2.7.2 Block with room information
-- unique name of the room
-  - Owner of room has edit button
-    - on click - open edit form of name of the room
-- book cover
-- title of the book
-- author of the book
-### 2.7.3 Block with meeting information
-Block with information about the meeting:
-- date of the meeting
-  - Owner of room has edit button
-    - on click - open edit form of name of the room
-- name of the day of the week
-- time of the meeting (according user's timezone)
-  - Owner of room has edit button
-    - on click - open edit form of time of the meeting
-- link to the zoom
-  - Owner of room has edit button
-    - on click - open edit form of link to the zoom
-### 2.7.4 List of participants
-- total number of participants
-- Membership requests block only for owner of room
-  - List af user wanted to join club
-    - user's avatar
-    - user's nickname
-    - Add button
-      - on click - add user to member
-    - Remove user button
-      - on click - remove user from Membership requests list
-- Add new members block only for owner of room
-  - search bar component:
-    - input
-      - Search members by name
-    - search button
-    - user search results list component:
-      - user's avatar
-      - user's nickname
-      - Add button
-        - on click - add user to member
-          - if user already add to room 'Add button' is not active
-- participants component
-  - participant's avatar 
-  - participant's nickname
-  - for owner of room:
-    - Remove user button
-      - on click - remove user from Membership list
+### 2.7.2 Page title
+### 2.7.3 Search Bar
+Nested components:
+  - [Search input](#search-books)
+    - should perform search by room name
+  - sorting select:
+    - date of the meeting (oldest | newest)
+    - number of participants
+  - [Results per page](#search-results-per-page)
+  - filtration checkbox
+    - my rooms
 
-## 2.8 Favorite books page
+### 2.7.4 Create Room button
+- on click
+  - **Authorized User** 
+    - open the **room creation form**
+      <br/> Nested components:
+      - inputs:
+        - room name
+          - should be unique - ?
+        - book title
+          - on change
+            - perform search with books title and author
+            - throttling (perform a search by every key press and show results)
+        - date of the meeting (type=date)
+      - [Add participants button](#add-participants-button)
+      - private room switch
+      - disclaimer (if you set your room to private - users have to send join requests, and they aren't able to join your room themselves)
+      - submit button (send POST request to BE)
+        - on submit succeed - success alert
+        - on any request failure - error alert
+  - **Unauthorized User** 
+    - link to the registration/authorization page.
+
+### 2.7.6 List of Rooms
+#### **Room component**
+Nested components:
+  - room name
+  - book cover
+  - book title
+  - author name
+  - number of participants
+  - meeting date
+  - if room is private
+    - show "Request Join" button
+      - on click 
+        - **Authorized User** 
+          - send join request to the room owner
+          - show success alert
+          - button is changed to "Cancel Request"
+            - on click 
+              - delete sent request
+              - show success alert
+              - button is changed to "Request Join"
+        - **Unauthorized User** 
+          - link to the sign up page.
+
+### 2.7.7 [Pagination](#pagination)
+
+***
+
+## 2.8 Room page
+### 2.7.1 [Header](#211-header)
+### 2.7.2 Room info
+Nested components:
+- unique name of the room
+  - **Room owner**
+    - edit button
+      - on click - open edit form of name of the room
+- book cover
+- book title
+- book author
+
+### 2.7.3 Meeting info
+Nested components:
+- date
+  - **Room owner**
+    - edit button
+      - on click 
+        - open edit form of the meeting date
+        - *change zoom link - ?*
+- name of the day of the week
+- time of the meeting 
+  - according user's timezone
+  - **Room owner**
+    - edit button
+      - on click - open edit form of time of the meeting
+- link to the zoom meeting
+
+### 2.7.4 List of participants
+Nested components:
+- **All types of user:**
+  - total number of participants
+  - List of **[Participants](#216-user-component) component**
+    
+- **Room owner:**
+  - Remove user button
+    - on click 
+      - remove user from participants list
+  - **Membership requests component:**
+    - List of users sent join requests
+    <br/> Nested components:
+      - [User info](#216-user-component)
+      - Buttons:
+        - Add
+          - on click 
+            - add user to room
+        - Remove
+          - on click 
+            - remove user from Membership requests list
+  - [Add participants button](#add-participants-button)
+
+***
+
+## 2.9 Favorite books page
 - Available only for **Authorized users**
 - The page is private
-### 2.8.1 [Header](#211-header)
-### 2.8.2 List of books
-Book list which user added to favorites
-### 2.8.3 Search Results Section
-- List of books components:
-<br/> Book Component 
-   - on click open [Book Page](#24-book-page)
-   - contains:
-     - cover of book
-     - name of book
-     - author of book
-     - description of book
-     - rating of book
-       - value from 0 to 5
-       - show average rating from all user's ratings of this book
-     - button "Remove from favorites".
-       - on click
-          - Remove this book from favorites.
-          - set button to "Add to favorites"
-     - button "View". 
-        - Open Book Page
-     - button "Add Note". 
-          - redirect to My Notes page for this book
-     - count of available rooms of this book.
-       - if there is no available rooms for this book - show block with link to creating room for this book
-            - redirect to rooms page for this book
-     - select list of rooms. (avatar room and name) - ?
-          - Open this room Page.
-
-## 2.9 User Notes Page
-Requirements:
-- Only available to authorized users
-- The page is private (Notes are not visible to other users)
 ### 2.9.1 [Header](#211-header)
-### 2.9.2 Page name
-### 2.9.3 Books Search Bar Component
-- Perform a search among books that already have a note
-### 2.9.4 List of books with notes
-- 10 Books with Notes are displayed per page by default
-- load more Books with Notes on scroll to bottom
-- List of books components:
-<br/> Book Component 
-   - on click open [Note Page](#210-note-page)
-   - contains:
-     - cover of book
-     - name of book
-     - author of book
-     - description of book
-     - rating of book
-       - value from 0 to 5
-       - show average rating from all user's ratings of this book
-     - button "Add to favorites"/"Remove from favorites".
-       - on click
-          - Add/Remove this book from favorites.
-          - set button to "Remove from favorites"/"Add to favorites"
-     - total notes count
-     - button "View". 
-        - Open [Note Page](#210-note-page)
-## 2.10 Note Page
-- shows notes for book that user opened
-### 2.10.1 Book Info
-Contains:
-  - cover of book
-  - name of book
-  - author of book
-  - description of book
-  - rating of book
-    - value from 0 to 5
-    - show average rating from all user's ratings of this book
-  - button "Add to favorites"/"Remove from favorites".
-    - on click
-      - Add/Remove this book from favorites.
-      - set button to "Remove from favorites"/"Add to favorites"
-### 2.10.2 Add New Note button
-- on click - show Add Note form (modal window)
-  - note title
-  - textarea with Note
-  - submit button (send POST request to BE)
-    <br/> On click:
-    - validate note title and description fields
-      - if at least one field is empty
-        - set empty field border color to red
-        - show message below the input
-        - if user entered some value to input 
-          - set border color to default
-          - remove message
-    - on submit succeed 
-      - success alert
-      - close modal window
-      - new note is displayed at the bottom of notes list with **creation date**
-    - on any request failure - error alert
-    - cancel button (close modal window)
-### 2.10.3 Notes list
-Displays the list of note components sorted by creation date (from new to old)
-Note component:
-  - Note's title
-  - creation date
-  - Note's description
-  - Edit button
-    - on click 
-      - open modal window with note form with filled in data
-        - note title
-        - textarea with Note
-        - submit button (send POST request to BE)
-        <br/> On click:
-           - validate note title and description fields
-             - if at least one field is empty
-               - set empty field border color to red
-               - show message below the input
-               - if user entered some value to input 
-                 - set border color to default
-                 - remove message
-           - on submit succeed 
-             - success alert
-             - close modal window
-             - update note's title and/or description
-           - on any request failure - error alert
-        - cancel button (close modal window)
-  - Delete Note button
-    - on click
-      - show confirm message (modal window)
-        - on cancel - close modal window
-        - on delete - remove note from the list
+### 2.9.2 Page title
+### 2.9.3 Books list
+- List of [books components](#222-book-component)
 
-## 2.11 My Profile Page 
+## 2.10 Notes Page
+- Only available to **Authorized users**
+- Notes are not visible to other users
+### 2.10.1 [Header](#211-header)
+### 2.10.2 Page title
+### 2.10.3 Search Bar
+Nested components:
+  - [Search input](#search-books)
+  - sorting select:
+    - oldest / newest notes
+    - alphabet
+      - name (A-Z | Z-A)
+      - author (A-Z | Z-A)
+      - note title (A-Z | Z-A)
+  - [Results per page](#search-results-per-page)
+### 2.10.4 List of books with notes
+- List of [books components](#book-component)
+### 2.10.5 [Pagination](#pagination)
+
+***
+
+## 2.11 Note Page
+Shows notes for book that user opened
+### 2.11.1 [Book Info](#215-book-page-component)
+
+### 2.11.2 Notes list
+Displays the list of note components sorted by creation date (from new to old)
+
+**Note component** Nested components:
+- title
+- creation date
+- description
+- Edit button (requirements are the same as [here](#add-note-button))
+  - Additional requirements:
+    - open modal window with note form with filled in data
+- Delete Note button
+  - on click
+    - show confirm message (modal window)
+      - on cancel - close modal window
+      - on delete - remove note from the list
+
+***
+
+## 2.12 Profile Page 
 - Available only for Authorized users
-### 2.11.1 [Header](#211-header)
-### 2.11.2 Page name
-### 2.11.3 Profile info
-- user's email input
+### 2.12.1 [Header](#211-header)
+### 2.12.2 Page title
+### 2.12.3 Profile info
+- email input
   - is always disabled (user cannot change email)
-- user's nickname input
-  - on change 
-    - check if nickname is unique
-      - if account with this nickname already exists - show an error text below input and set border color of input to red
-- old password input
-  - icon 'watch' 
-    - on click - show input value
-  - the field must be hidden (replaced by symbol '*') for privacy 
-  - if password doesn't match current user password - show an error text below input and set border color of input to red
-- new password input
-  - icon 'watch' 
-    - on click - show input value
-  - the field must be hidden (replaced by symbol '*') for privacy 
-  - Minimum eight characters, at least one letter, one number and one special character
+- [nickname](#nickname)
+- [old password](#password)
+  - should match user's account password
+- [new password](#password)
   - shouldn't be equal to the old password
-  - if password doesn't meet requirements - show an error text below input and set border color of input to red
-- password confirmation input
-  - icon 'watch' 
-    - on click - show input value
-  - the field must be hidden (replaced by symbol '*') for privacy 
-  - the password must match the value entered by the user in password input
-  - if password doesn't match the value entered in password input - show an error text below input and set border color of input to red
+- [password confirmation](#password-confirmation)
 - save button
   - disabled by default
   - on any user info input change 
