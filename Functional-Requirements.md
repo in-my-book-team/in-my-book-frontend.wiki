@@ -506,6 +506,8 @@ Nested components:
 ### 2.9.3 Books list
 - List of [books components](#222-book-component)
 
+***
+
 ## 2.10 Notes Page
 - Only available to **Authorized users**
 - Notes are not visible to other users
