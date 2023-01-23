@@ -488,7 +488,7 @@ Nested components:
         - Add
           - on click 
             - add user to room
-        - Remove
+        - Decline
           - on click 
             - remove user from Membership requests list
   - [Add participants button](#add-participants-button)
