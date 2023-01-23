@@ -460,6 +460,9 @@ Nested components:
 - book cover
 - book title
 - book author
+- button "view"
+  - on click
+  - redirect to [book page](#26-book-page)
 
 
 ### 2.7.3 Meeting info
