@@ -453,28 +453,21 @@ Nested components:
 ### 2.7.1 [Header](#211-header)
 ### 2.7.2 Room info
 Nested components:
+- **Room owner**
+  - edit button
+    - on click - open edit form with the room info
 - unique name of the room
-  - **Room owner**
-    - edit button
-      - on click - open edit form of name of the room
 - book cover
 - book title
 - book author
 
+
 ### 2.7.3 Meeting info
 Nested components:
 - date
-  - **Room owner**
-    - edit button
-      - on click 
-        - open edit form of the meeting date
-        - *change zoom link - ?*
 - name of the day of the week
 - time of the meeting 
   - according user's timezone
-  - **Room owner**
-    - edit button
-      - on click - open edit form of time of the meeting
 - link to the zoom meeting
 
 ### 2.7.4 List of participants
