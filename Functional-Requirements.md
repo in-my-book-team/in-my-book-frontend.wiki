@@ -33,17 +33,21 @@ Requirements:
 Nested components:
 1) Unauthorized User:
 - Logo + app name
+  - on click
+    - redirect to the [Home page](#22-home-page)
 - Home
 - Books
 - Rooms
 - Sign up / Sign in
 2) Authorized User:
 - Logo + app name
+  - on click
+    - redirect to the [Home page](#22-home-page)
 - Home
 - Books
 - Rooms
 - Notes
-- Favorites icon (on click - redirect to Favorite Books page)
+- Favorites icon (on click - redirect to [Favorite Books page](#29-favorite-books-page))
 - Profile Dropdown with Username
   <br/> Nested components:
   - [Profile](#212-profile-page)
@@ -128,9 +132,34 @@ Nested components:
   - if user is found - show checkbox
     - on click - set checkbox to "checked" state
   - apply button
-    - on click - hide search input and apply selected users to list of participants
+    - on click 
+      - hide search input and apply selected users to list of participants
+      - show the list of [added users](#216-user-component)
   - cancel button 
-    - on click - hide search input without applying selected users to list of participants
+    - on click 
+      - hide search input without applying selected users to list of participants
+
+#### Create Room button
+- on click
+  - **Authorized User** 
+    - open the **room creation form**
+      <br/> Nested components:
+      - inputs:
+        - room name
+          - should be unique - ?
+        - book title
+          - on change
+            - perform search with books title and author
+            - throttling (perform a search by every key press and show results)
+        - date of the meeting (type=date)
+      - [Add participants button](#add-participants-button)
+      - private room switch
+      - disclaimer (if you set your room to private - users have to send join requests, and they aren't able to join your room themselves)
+      - submit button (send POST request to BE)
+        - on submit succeed - success alert
+        - on any request failure - error alert
+  - **Unauthorized User** 
+    - link to the registration/authorization page.
 
 ### 2.1.4 Search results components
 #### Results per page
@@ -181,7 +210,6 @@ Nested components:
        - Open [Book Page](#26-book-page)
 
 
-
 ### 2.1.5 Book page component
 - Nested components:
   - cover
@@ -190,11 +218,36 @@ Nested components:
   - description
   - [favorites button](#add-to-favoritesremove-from-favorites-button)
   - [add note button](#add-note-button)
+  - More books of this Author button
+    - on click 
+      - redirect to the [search page](#25-search-books-page) with author applied to input
 
 ### 2.1.6 User component
 Nested components:
   - avatar
   - nickname
+
+### 2.1.7 Footer
+Nested components:
+- the year of app creation
+- copyright
+- link to the github repository
+
+### 2.1.8 Alerts:
+#### Success:
+- green background
+- timeout:
+  - default timeout - **2000ms**
+    - autoclose alert after timeout expires
+  - no timeout
+    - close alert only on close icon click
+
+Nested components:
+- checkmark icon
+- message text
+- close icon
+  - on click
+    - close alert
 
 ***
 
@@ -218,7 +271,7 @@ Blocks describing the main functionality of the application
   - description 
   - button
     - on click:
-      - **authorized user** - redirect to the profile page
+      - **authorized user** - redirect to the [profile page](#212-profile-page)
       - **unauthorized user** - redirect to the registration/authorization page
 2) **Communicate**
   - section name
@@ -226,14 +279,14 @@ Blocks describing the main functionality of the application
   - description
   - button
     - on click:
-      - **all types of users** - redirect to the Search Books page
+      - **all types of users** - redirect to the [Search Books page](#25-search-books-page)
 3) **Have fun**
   - section name
   - icon
   - description
   - button
     - on click:
-      - **all types of users** - redirect to the Rooms page
+      - **all types of users** - redirect to the [Rooms page](#27-search-rooms-page)
 
 ### 2.2.4 Our Heroes
 Nested components:
@@ -242,11 +295,7 @@ Nested components:
   - first & last name
   - description
 
-#### 2.2.5 Footer
-Nested components:
-- the year of app creation
-- copyright
-- link to the github repository
+### 2.2.5 [Footer](#217-footer)
 
 ***
 
@@ -271,10 +320,12 @@ Nested components:
     - hide registration form
     - show a text with a **link to mail provider**
        <br/> e.g. if user had been registered with `@gmail.com` domain, show the `https://mail.google.com/` link below
-    - when user confirm their registration - redirect to the [Profile Page](LINK)
+    - when user confirm their registration - redirect to the [Profile Page](#212-profile-page)
   
 ### 2.3.5 Link to the Sign In page
-- on click - redirect to Sign In page
+- on click - redirect to [Sign In page](#24-sign-in-page)
+
+### 2.3.6 [Footer](#217-footer)
 
 ***
 
@@ -293,11 +344,13 @@ Nested components:
   - on click 
     - send `/login` request to the server
       - if there is account with this email and password is correct
-        - redirect to Profile Page
+        - redirect to [Profile Page](#212-profile-page)
       - if there is no account with the entered email address
         - show an error text below input and set border color of input to red
 3. Link to the Sign Up page
-  - on click - redirect to Sign Up page
+  - on click - redirect to [Sign Up page](#23-sign-up-page)
+
+### 2.4.4 [Footer](#217-footer)
 
 ***
 
@@ -313,28 +366,38 @@ Nested components:
       - name (A-Z | Z-A)
       - author (A-Z | Z-A)
     - rating (asc | desc)
-  - [Results per page](#search-results-per-page)
+  - [Results per page](#results-per-page)
 
 ### 2.5.3 Search Results Section
 - List of [books components](#book-component)
+
+### 2.5.4 [Pagination](#pagination)
+### 2.5.5 [Footer](#217-footer)
 
 ***
 
 ## 2.6 Book Page
 ### 2.6.1 [Header](#211-header)
 ### 2.6.2 [Book info](#215-book-page-component)
+Additional requirements:
+- [add note button](#add-note-button)
+  - on click
+    - show success alert with link to **[Note page](#211-note-page) of this book**
 ### 2.6.3 Book Rooms Info:
-- count of available rooms of this book.
-  - if there is no available rooms for this book - show "create room" link for this book
+- static text
+  - variant 1 - if there is no available rooms for this book
+  - variant 2 - if there is available rooms for this book
+- if there is available rooms for this book 
+  - count of available rooms of this book.
+- [create room button](#create-room-button)
 - Link to [Rooms page](#27-search-rooms-page)
   - on click
     - **Authorized User**
       - Open [Rooms page](#27-search-rooms-page) with search by selected book
     - **Unauthorized User**
       - Open [Sign up Page](#23-sign-up-page).
-### 2.6.4 More books of this Author button
-  - on click - redirect to the search with author applied to input
-### 2.6.5 Reviews:
+
+### 2.6.4 Reviews:
 Nested components:
    1) Add review button
       - on click
@@ -347,7 +410,6 @@ Nested components:
             - submit button (send POST request to BE)
               - on submit succeed - success alert
               - on any request failure - error alert
-            - cancel button (hide review form)
         - **Unauthorized User** 
           - Open sign up Page.
    2) Reviews list
@@ -378,11 +440,19 @@ Nested components:
             - **Unauthorized user**
               - Open sign up Page
         - review's description
-          - if description lines count is more than 10 - show 'show more' button and hide all content below
+          - if description lines count is more than **10** 
+            - show **show more button**
+              - on click
+                - expand all hidden content
+                - show **hide button**
+                  - on click
+                    - show **show more button**
           - if marked as a spoiler 
             - user sees "Read spoiler" button
             - content is hidden
             - on click - show content
+
+### 2.6.5 [Footer](#217-footer)
 
 ***
 
@@ -396,31 +466,11 @@ Nested components:
   - sorting select:
     - date of the meeting (oldest | newest)
     - number of participants
-  - [Results per page](#search-results-per-page)
+  - [Results per page](#results-per-page)
   - filtration checkbox
     - my rooms
 
-### 2.7.4 Create Room button
-- on click
-  - **Authorized User** 
-    - open the **room creation form**
-      <br/> Nested components:
-      - inputs:
-        - room name
-          - should be unique - ?
-        - book title
-          - on change
-            - perform search with books title and author
-            - throttling (perform a search by every key press and show results)
-        - date of the meeting (type=date)
-      - [Add participants button](#add-participants-button)
-      - private room switch
-      - disclaimer (if you set your room to private - users have to send join requests, and they aren't able to join your room themselves)
-      - submit button (send POST request to BE)
-        - on submit succeed - success alert
-        - on any request failure - error alert
-  - **Unauthorized User** 
-    - link to the registration/authorization page.
+### 2.7.4 [Create Room button](#create-room-button)
 
 ### 2.7.6 List of Rooms
 #### **Room component**
@@ -446,34 +496,60 @@ Nested components:
           - link to the sign up page.
 
 ### 2.7.7 [Pagination](#pagination)
+### 2.7.8 [Footer](#217-footer)
 
 ***
 
 ## 2.8 Room page
-### 2.7.1 [Header](#211-header)
-### 2.7.2 Room info
+### 2.8.1 [Header](#211-header)
+### 2.8.2 Room info
 Nested components:
-- **Room owner**
-  - edit button
-    - on click - open edit form with the room info
-- unique name of the room
 - book cover
-- book title
+- book name
 - book author
-- button "view"
+- description
+- [favorites button](#add-to-favoritesremove-from-favorites-button)
+- More books of this Author button
+  - on click 
+    - redirect to the [search page](#25-search-books-page) with author applied to input
+- Learn more button
   - on click
-  - redirect to [book page](#26-book-page)
+    - redirect to [book page](#26-book-page)
+- unique name of the room
+  - **Room owner**
+    - edit button
+      - on click - open edit form of name of the room
+- all type of users, **EXCEPT Room owner**
+  - **"Join room"/"Request join" ("Leave room"/"Cancel request") button**
+    - on click
+      - **Authorized User** 
+        - show success alert
+        - if room is public
+          - add (remove) user to(from) participants list
+          - change button text to "Leave room" ("Join room")
+        - if room is private
+          - send join request to room owner
+          - change button text to "Cancel request" ("Request join")
+      - **Unauthorized User**
+        - redirect to [Sign Up page](#23-sign-up-page)
 
-
-### 2.7.3 Meeting info
+### 2.8.3 Meeting info
 Nested components:
 - date
+  - **Room owner**
+    - edit button
+      - on click 
+        - open edit form of the meeting date
+        - *change zoom link - ?*
 - name of the day of the week
 - time of the meeting 
   - according user's timezone
+  - **Room owner**
+    - edit button
+      - on click - open edit form of time of the meeting
 - link to the zoom meeting
 
-### 2.7.4 List of participants
+### 2.8.4 List of participants
 Nested components:
 - **All types of user:**
   - total number of participants
@@ -491,10 +567,12 @@ Nested components:
         - Add
           - on click 
             - add user to room
-        - Decline
+        - Remove
           - on click 
             - remove user from Membership requests list
   - [Add participants button](#add-participants-button)
+
+### 2.8.5 [Footer](#217-footer)
 
 ***
 
@@ -505,8 +583,7 @@ Nested components:
 ### 2.9.2 Page title
 ### 2.9.3 Books list
 - List of [books components](#222-book-component)
-
-***
+### 2.9.4 [Footer](#217-footer)
 
 ## 2.10 Notes Page
 - Only available to **Authorized users**
@@ -522,10 +599,13 @@ Nested components:
       - name (A-Z | Z-A)
       - author (A-Z | Z-A)
       - note title (A-Z | Z-A)
-  - [Results per page](#search-results-per-page)
+  - [Results per page](#results-per-page)
 ### 2.10.4 List of books with notes
 - List of [books components](#book-component)
+  - Additional requirements:
+    - show count of notes for this book
 ### 2.10.5 [Pagination](#pagination)
+### 2.10.6 [Footer](#217-footer)
 
 ***
 
@@ -538,8 +618,15 @@ Displays the list of note components sorted by creation date (from new to old)
 
 **Note component** Nested components:
 - title
-- creation date
+- last edit date
 - description
+  - if description lines count is more than **10**           
+    - show **show more button**
+      - on click
+        - expand all hidden content
+        - show **hide button**
+          - on click
+            - show **show more button**
 - Edit button (requirements are the same as [here](#add-note-button))
   - Additional requirements:
     - open modal window with note form with filled in data
@@ -548,6 +635,8 @@ Displays the list of note components sorted by creation date (from new to old)
     - show confirm message (modal window)
       - on cancel - close modal window
       - on delete - remove note from the list
+
+### 2.11.3 [Footer](#217-footer)
 
 ***
 
@@ -574,3 +663,5 @@ Displays the list of note components sorted by creation date (from new to old)
         - close modal window
       - on any request failure - error alert
       - send the user an email notifying that the data has changed
+
+### 2.12.4 [Footer](#217-footer)
