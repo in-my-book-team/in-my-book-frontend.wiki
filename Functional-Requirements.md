@@ -271,7 +271,7 @@ Blocks describing the main functionality of the application
   - description 
   - button
     - on click:
-      - **authorized user** - redirect to the [profile page](#212-profile-page)
+      - **authorized user** - redirect to the [Notes page](#210-notes-page)
       - **unauthorized user** - redirect to the registration/authorization page
 2) **Communicate**
   - section name
@@ -279,14 +279,14 @@ Blocks describing the main functionality of the application
   - description
   - button
     - on click:
-      - **all types of users** - redirect to the [Search Books page](#25-search-books-page)
+      - **all types of users** - redirect to the [Rooms page](#27-search-rooms-page)
 3) **Have fun**
   - section name
   - icon
   - description
   - button
     - on click:
-      - **all types of users** - redirect to the [Rooms page](#27-search-rooms-page)
+      - **all types of users** - redirect to the [Search Books page](#25-search-books-page)
 
 ### 2.2.4 Our Heroes
 Nested components:
