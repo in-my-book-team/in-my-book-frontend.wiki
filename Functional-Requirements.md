@@ -317,10 +317,8 @@ Nested components:
   2) Submit button
   - on click 
     - send confirmation letter to user's email to confirm registration
-    - hide registration form
-    - show a text with a **link to mail provider**
-       <br/> e.g. if user had been registered with `@gmail.com` domain, show the `https://mail.google.com/` link below
-    - when user confirm their registration - redirect to the [Profile Page](#212-profile-page)
+    - redirect on [Confirmation Page](#24-confirmation-page)
+
   
 ### 2.3.5 Link to the Sign In page
 - on click - redirect to [Sign In page](#24-sign-in-page)
@@ -329,13 +327,37 @@ Nested components:
 
 ***
 
-## 2.4 Sign In page
-Used for authorization with email and password
+## 2.4 Confirmation Page
+After creating a new account user sees that page
 
 Nested components:
 ### 2.4.1 [Header](#211-header)
 ### 2.4.2 Page title
-### 2.4.3 Sign in form
+### 2.4.3 Info Text:
+   - "Verify your email. We send on your email a message, please confirm you mail" -?
+### 2.4.5 [Footer](#217-footer)
+
+***
+
+## 2.5 "User created Page
+After user verify his email (clicked on link) user redirect on this page
+Nested components:
+### 2.5.1 [Header](#211-header)
+### 2.5.2 Page title
+### 2.5.3 Welcome Text:
+   -Hi,Thank you for signing up for our newsletter. We appreciate your interest" -?
+### 2.5.4 "Get start" button. onclick redirect on [Main Page](#22-home-page)
+### 2.5.5 [Footer](#217-footer)
+
+***
+
+## 2.6 Sign In page
+Used for authorization with email and password
+
+Nested components:
+### 2.6.1 [Header](#211-header)
+### 2.6.2 Page title
+### 2.6.3 Sign in form
 Nested components:
 1. Inputs
   - [Email](#email)
@@ -350,14 +372,14 @@ Nested components:
 3. Link to the Sign Up page
   - on click - redirect to [Sign Up page](#23-sign-up-page)
 
-### 2.4.4 [Footer](#217-footer)
+### 2.6.4 [Footer](#217-footer)
 
 ***
 
-## 2.5 Search Books Page
+## 2.7 Search Books Page
 Nested components:
-### 2.5.1 [Header](#211-header)
-### 2.5.2 Search Bar
+### 2.7.1 [Header](#211-header)
+### 2.7.2 Search Bar
 Nested components:
   - [Search input](#search-books)
   - sorting select:
@@ -368,22 +390,22 @@ Nested components:
     - rating (asc | desc)
   - [Results per page](#results-per-page)
 
-### 2.5.3 Search Results Section
+### 2.7.3 Search Results Section
 - List of [books components](#book-component)
 
-### 2.5.4 [Pagination](#pagination)
-### 2.5.5 [Footer](#217-footer)
+### 2.7.4 [Pagination](#pagination)
+### 2.7.5 [Footer](#217-footer)
 
 ***
 
-## 2.6 Book Page
-### 2.6.1 [Header](#211-header)
-### 2.6.2 [Book info](#215-book-page-component)
+## 2.8 Book Page
+### 2.8.1 [Header](#211-header)
+### 2.8.2 [Book info](#215-book-page-component)
 Additional requirements:
 - [add note button](#add-note-button)
   - on click
     - show success alert with link to **[Note page](#211-note-page) of this book**
-### 2.6.3 Book Rooms Info:
+### 2.8.3 Book Rooms Info:
 - static text
   - variant 1 - if there is no available rooms for this book
   - variant 2 - if there is available rooms for this book
@@ -397,7 +419,7 @@ Additional requirements:
     - **Unauthorized User**
       - Open [Sign up Page](#23-sign-up-page).
 
-### 2.6.4 Reviews:
+### 2.8.4 Reviews:
 Nested components:
    1) Add review button
       - on click
@@ -452,14 +474,14 @@ Nested components:
             - content is hidden
             - on click - show content
 
-### 2.6.5 [Footer](#217-footer)
+### 2.8.5 [Footer](#217-footer)
 
 ***
 
-## 2.7 Search Rooms page
-### 2.7.1 [Header](#211-header)
-### 2.7.2 Page title
-### 2.7.3 Search Bar
+## 2.9 Search Rooms page
+### 2.9.1 [Header](#211-header)
+### 2.9.2 Page title
+### 2.9.3 Search Bar
 Nested components:
   - [Search input](#search-books)
     - should perform search by room name
@@ -470,9 +492,9 @@ Nested components:
   - filtration checkbox
     - my rooms
 
-### 2.7.4 [Create Room button](#create-room-button)
+### 2.9.4 [Create Room button](#create-room-button)
 
-### 2.7.6 List of Rooms
+### 2.9.6 List of Rooms
 #### **Room component**
 Nested components:
   - room name
@@ -495,14 +517,14 @@ Nested components:
         - **Unauthorized User** 
           - link to the sign up page.
 
-### 2.7.7 [Pagination](#pagination)
-### 2.7.8 [Footer](#217-footer)
+### 2.9.7 [Pagination](#pagination)
+### 2.9.8 [Footer](#217-footer)
 
 ***
 
-## 2.8 Room page
-### 2.8.1 [Header](#211-header)
-### 2.8.2 Room info
+## 2.10 Room page
+### 2.10.1 [Header](#211-header)
+### 2.10.2 Room info
 Nested components:
 - book cover
 - book name
@@ -533,7 +555,7 @@ Nested components:
       - **Unauthorized User**
         - redirect to [Sign Up page](#23-sign-up-page)
 
-### 2.8.3 Meeting info
+### 2.10.3 Meeting info
 Nested components:
 - date
 - name of the day of the week
@@ -541,7 +563,7 @@ Nested components:
   - according user's timezone
 - link to the zoom meeting
 
-### 2.8.4 List of participants
+### 2.10.4 List of participants
 Nested components:
 - **All types of user:**
   - total number of participants
@@ -564,25 +586,25 @@ Nested components:
             - remove user from Membership requests list
   - [Add participants button](#add-participants-button)
 
-### 2.8.5 [Footer](#217-footer)
+### 2.10.5 [Footer](#217-footer)
 
 ***
 
-## 2.9 Favorite books page
+## 2.11 Favorite books page
 - Available only for **Authorized users**
 - The page is private
-### 2.9.1 [Header](#211-header)
-### 2.9.2 Page title
-### 2.9.3 Books list
+### 2.11.1 [Header](#211-header)
+### 2.11.2 Page title
+### 2.11.3 Books list
 - List of [books components](#222-book-component)
-### 2.9.4 [Footer](#217-footer)
+### 2.11.4 [Footer](#217-footer)
 
-## 2.10 Notes Page
+## 2.12 Notes Page
 - Only available to **Authorized users**
 - Notes are not visible to other users
-### 2.10.1 [Header](#211-header)
-### 2.10.2 Page title
-### 2.10.3 Search Bar
+### 2.12.1 [Header](#211-header)
+### 2.12.2 Page title
+### 2.12.3 Search Bar
 Nested components:
   - [Search input](#search-books)
   - sorting select:
@@ -592,20 +614,20 @@ Nested components:
       - author (A-Z | Z-A)
       - note title (A-Z | Z-A)
   - [Results per page](#results-per-page)
-### 2.10.4 List of books with notes
+### 2.12.4 List of books with notes
 - List of [books components](#book-component)
   - Additional requirements:
     - show count of notes for this book
-### 2.10.5 [Pagination](#pagination)
-### 2.10.6 [Footer](#217-footer)
+### 2.12.5 [Pagination](#pagination)
+### 2.12.6 [Footer](#217-footer)
 
 ***
 
-## 2.11 Note Page
+## 2.13 Note Page
 Shows notes for book that user opened
-### 2.11.1 [Book Info](#215-book-page-component)
+### 2.13.1 [Book Info](#215-book-page-component)
 
-### 2.11.2 Notes list
+### 2.13.2 Notes list
 Displays the list of note components sorted by creation date (from new to old)
 
 **Note component** Nested components:
@@ -628,15 +650,15 @@ Displays the list of note components sorted by creation date (from new to old)
       - on cancel - close modal window
       - on delete - remove note from the list
 
-### 2.11.3 [Footer](#217-footer)
+### 2.13.3 [Footer](#217-footer)
 
 ***
 
-## 2.12 Profile Page 
+## 2.14 Profile Page 
 - Available only for Authorized users
-### 2.12.1 [Header](#211-header)
-### 2.12.2 Page title
-### 2.12.3 Profile info
+### 2.14.1 [Header](#211-header)
+### 2.14.2 Page title
+### 2.14.3 Profile info
 - email input
   - is always disabled (user cannot change email)
 - [nickname](#nickname)
@@ -656,4 +678,4 @@ Displays the list of note components sorted by creation date (from new to old)
       - on any request failure - error alert
       - send the user an email notifying that the data has changed
 
-### 2.12.4 [Footer](#217-footer)
+### 2.14.4 [Footer](#217-footer)
