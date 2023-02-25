@@ -335,6 +335,8 @@ Nested components:
 ### 2.4.2 Page title
 ### 2.4.3 Info Text:
    - "Verify your email. We send on your email a message, please confirm you mail" -?
+   - link to the mail provider
+<br/> e.g. if user had been registered with `@gmail.com` domain, show the `https://mail.google.com/` link below
 ### 2.4.5 [Footer](#217-footer)
 
 ***
