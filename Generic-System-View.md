@@ -1,6 +1,6 @@
 # Generic System View
 The user initially gets to the main page, from which it is possible to go to the following pages:
-- sign in page
+- sign in / sign up page
 - reviews page (search page)
 - list of rooms for discussing books
 
