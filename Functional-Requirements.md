@@ -8,8 +8,8 @@
 - viewing the main page
 - registration
 - authorization
-- visit the [search books page](#25-search-books-page)
-- visit the [rooms page](#27-search-rooms-page)
+- visit the [search books page](#27-search-books-page)
+- visit the [rooms page](#29-search-rooms-page)
 
 ## 1.2 Authorized users
 
@@ -26,7 +26,7 @@
 - the ability to be added as a member of the room
 - the ability to create/edit/delete a room
 - the ability to create/edit/delete a note
-- add a review of a book on the [book page](#26-book-page)
+- add a review of a book on the [book page](#28-book-page)
 - rate the book (0-5 stars)
 - add the book to favorites
 - like or dislike another user's review
@@ -61,10 +61,10 @@ Nested components:
 3. Authorized User:
 
 - [Notes](#212-notes-page)
-- Favorites icon (on click - redirect to [Favorite Books page](#29-favorite-books-page))
+- Favorites icon (on click - redirect to [Favorite Books page](#211-favorite-books-page))
 - Profile Dropdown with Username
   <br/> Nested components:
-  - [Profile](#212-profile-page)
+  - [Profile](#214-profile-page)
   - Sign out button
     <br/> Requirements:
     - on click:
@@ -253,7 +253,7 @@ Nested components:
 #### Book Component
 
 - on click
-  - open [Book Page](#26-book-page)
+  - open [Book Page](#28-book-page)
 - Nested components:
   - cover
   - name
@@ -264,7 +264,7 @@ Nested components:
     - show average rating from all user's ratings of this book
   - [favorites button](#214-add-to-favoritesremove-from-favorites-button)
   - "View" button
-    - Open [Book Page](#26-book-page)
+    - Open [Book Page](#28-book-page)
 
 #### No results found
 
@@ -285,7 +285,7 @@ Nested components:
   - [add note button](#add-note-button)
   - More books of this Author button
     - on click
-      - redirect to the [search page](#25-search-books-page) with author applied to input
+      - redirect to the [search page](#27-search-books-page) with author applied to input
 
 ### 2.1.6 User component
 
@@ -490,7 +490,7 @@ Nested components:
 - on click
   - send `/login` request to the server
     - if there is account with this email and password is correct
-      - redirect to [Profile Page](#212-profile-page)
+      - redirect to [Profile Page](#214-profile-page)
     - if there is no account with the entered email address
       - show an error text below input and set border color of input to red
 
@@ -572,10 +572,10 @@ Additional requirements:
 - if there is available rooms for this book
   - count of available rooms of this book.
 - [create room button](#create-room-button)
-- Link to [Rooms page](#27-search-rooms-page)
+- Link to [Rooms page](#29-search-rooms-page)
   - on click
     - **Authorized User**
-      - Open [Rooms page](#27-search-rooms-page) with search by selected book
+      - Open [Rooms page](#29-search-rooms-page) with search by selected book
     - **Unauthorized User**
       - Open [Sign up Page](#23-sign-up-page).
 
@@ -725,10 +725,10 @@ Nested components:
 - [favorites button](#add-to-favoritesremove-from-favorites-button)
 - More books of this Author button
   - on click
-    - redirect to the [search page](#25-search-books-page) with author applied to input
+    - redirect to the [search page](#27-search-books-page) with author applied to input
 - Learn more button
   - on click
-    - redirect to [book page](#26-book-page)
+    - redirect to [book page](#28-book-page)
 - unique name of the room
   - **Room owner**
     - edit button
@@ -923,16 +923,22 @@ Nested components:
 
 # 2.15 Not Found Page (404)
 
-Nested components:
+### 2.15.1 [Header](#211-header)
 
-- static text
-- link to the [Home page](#22-home-page)
+### 2.15.2 static text
+
+### 2.15.3 link to the [Home page](#22-home-page)
+
+### 2.15.4 [Footer](#217-footer)
 
 ---
 
 # 2.16 Service Unavailable Page (503)
 
-Nested components:
+### 2.16.1 [Header](#211-header)
 
-- static text
-- link to the [Home page](#22-home-page)
+### 2.16.2 static text
+
+### 2.16.3 link to the [Home page](#22-home-page)
+
+### 2.16.4 [Footer](#217-footer)
