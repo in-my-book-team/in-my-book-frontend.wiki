@@ -21,7 +21,7 @@
 - visit personal profile page
 - edit personal info
 - visit personal notes page (summary)
-- visit favourites books page
+- visit favorites books page
 - view a specific room (accessible to the user)
 - the ability to be added as a member of the room
 - the ability to create/edit/delete a room
@@ -88,21 +88,17 @@ Nested components:
 - should contain several parts:
 
   - Recipient name
-
     - maximum of 64 characters long
     - Uppercase and lowercase Latin characters (A-Z, a-z)
     - Digits from 0 to 9
     - Special characters such as ( ! # $ % & ' \* + - / = ? ^ \_ ` { | )
-
   - @ symbol
   - Domain name
-
     - may be a maximum of 253 characters
     - Uppercase and lowercase Latin characters (A-Z, a-z)
     - Digits from 0 to 9
     - A hyphen (-)
     - A period (.) (used to identify a sub-domain)
-
   - Top-level domain
     - A period (.)
     - Uppercase and lowercase Latin characters (A-Z, a-z)
@@ -132,9 +128,8 @@ Nested components:
     - on click - show input value
 - if password doesn't meet requirements - show an error text below input and set border color of input to red
 
-#### Search Books
+#### Search Input
 
-- should perform search both by authors and book names
 - perform a throttling (search on every key press and show results)
   - timeout 1000ms
 - Nested components:
@@ -181,7 +176,8 @@ Nested components:
 #### Add participants button
 
 - on click
-  - show user search input
+  - show [search input](#search-input)
+    - should perform search by username
   - if no users found - show "No users with this nickname were found"
   - if user is found - show checkbox
     - on click - set checkbox to "checked" state
@@ -224,7 +220,9 @@ Nested components:
   - if results total count is less or equal 10 - don't show this block
 - Nested components:
   - buttons with available search results per page:
-    - 10/20/30/show all
+    - 10/20/30
+- if no results found
+  - show static text
 
 #### Pagination
 
@@ -268,6 +266,14 @@ Nested components:
   - "View" button
     - Open [Book Page](#26-book-page)
 
+#### No results found
+
+Shows when no results was found
+
+Nested components:
+
+- static text
+
 ### 2.1.5 Book page component
 
 - Nested components:
@@ -298,15 +304,6 @@ Nested components:
 
 ### 2.1.8 Alerts:
 
-#### Success:
-
-- green background
-- timeout:
-  - default timeout - **2000ms**
-    - autoclose alert after timeout expires
-  - no timeout
-    - close alert only on close icon click
-
 Nested components:
 
 - checkmark icon
@@ -314,6 +311,20 @@ Nested components:
 - close icon
   - on click
     - close alert
+
+#### Success:
+
+- green background
+- timeout:
+  - default timeout - **3000ms** // ??? or 2500 ???
+    - autoclose alert after timeout expires
+
+#### Error:
+
+- green background
+- timeout:
+  - no timeout
+    - close alert only on close icon click
 
 ---
 
@@ -356,7 +367,7 @@ Blocks describing the main functionality of the application
 - description
 - button
   - on click:
-    - **all types of users** - redirect to the [Rooms page](#27-search-rooms-page)
+    - **all types of users** - redirect to the [Rooms page](#29-search-rooms-page)
 
 3. **Have fun**
 
@@ -365,7 +376,7 @@ Blocks describing the main functionality of the application
 - description
 - button
   - on click:
-    - **all types of users** - redirect to the [Search Books page](#25-search-books-page)
+    - **all types of users** - redirect to the [Search Books page](#27-search-books-page)
 
 ### 2.2.4 Our Heroes
 
@@ -427,7 +438,9 @@ Nested components:
 
 ### 2.4.3 Info Text:
 
-- "Verify your email. We send on your email a message, please confirm you mail" -?
+Nested components:
+
+- static text
 - link to the mail provider
   <br/> e.g. if user had been registered with `@gmail.com` domain, show the `https://mail.google.com/` link below
 
@@ -435,20 +448,19 @@ Nested components:
 
 ---
 
-## 2.5 "User created Page
+## 2.5 User created Page
 
-After user verify his email (clicked on link) user redirect on this page
+After user verify his email (clicked on link on [Confirmation page](#24-confirmation-page)) user redirect on this page.
+<br>
 Nested components:
 
 ### 2.5.1 [Header](#211-header)
 
 ### 2.5.2 Page title
 
-### 2.5.3 Welcome Text:
+### 2.5.3 Static text
 
--Hi,Thank you for signing up for our newsletter. We appreciate your interest" -?
-
-### 2.5.4 "Get start" button. onclick redirect on [Main Page](#22-home-page)
+### 2.5.4 Link to [Home Page](#22-home-page)
 
 ### 2.5.5 [Footer](#217-footer)
 
@@ -500,14 +512,35 @@ Nested components:
 
 Nested components:
 
-- [Search input](#search-books)
-- sorting select:
-  - oldest / newest
-  - alphabet
-    - name (A-Z | Z-A)
-    - author (A-Z | Z-A)
-  - rating (asc | desc)
+- [Search input](#search-input)
+  - should perform search both by authors and book names
+- sorting selectors:
+
+  - if no sorting were selected
+    - show default text
+  - on select value
+    - selector with sorting options appends
+  - sorting types:
+    - publish year
+      <br> options:
+      - newest - default
+      - oldest
+    - rating
+      <br> options:
+      - asc - default
+      - desc
+    - author name
+      <br> options:
+      - A-Z - default
+      - Z-A
+    - title
+      <br> options:
+      - A-Z - default
+      - Z-A
+
 - [Results per page](#results-per-page)
+- if no results found
+  - show [No results found component](#no-results-found)
 
 ### 2.7.3 Search Results Section
 
@@ -617,14 +650,31 @@ Nested components:
 
 Nested components:
 
-- [Search input](#search-books)
+- [Search input](#search-input)
   - should perform search by room name
-- sorting select:
-  - date of the meeting (oldest | newest)
-  - number of participants
+- sorting selectors:
+
+  - if no sorting were selected
+    - show default text
+  - on select value
+    - selector with sorting options appends
+  - sorting types:
+    - meeting date
+      <br> options:
+      - newest - default
+      - oldest
+    - number of participants
+      <br> options:
+      - asc - default
+      - desc
+
 - [Results per page](#results-per-page)
 - filtration checkbox
+
   - my rooms
+
+- if no results found
+  - show [No results found component](#no-results-found)
 
 ### 2.9.4 [Create Room button](#create-room-button)
 
@@ -763,14 +813,30 @@ Nested components:
 
 Nested components:
 
-- [Search input](#search-books)
-- sorting select:
-  - oldest / newest notes
-  - alphabet
-    - name (A-Z | Z-A)
-    - author (A-Z | Z-A)
-    - note title (A-Z | Z-A)
+- [Search input](#search-input)
+- sorting selectors:
+
+  - if no sorting were selected
+    - show default text
+  - on select value
+    - selector with sorting options appends
+  - sorting types:
+    - publish date
+      <br> options:
+      - newest - default
+      - oldest
+    - book author name
+      <br> options:
+      - A-Z - default
+      - Z-A
+    - note title
+      <br> options:
+      - A-Z - default
+      - Z-A
+
 - [Results per page](#results-per-page)
+- if no results found
+  - show [No results found component](#no-results-found)
 
 ### 2.12.4 List of books with notes
 
@@ -829,8 +895,11 @@ Displays the list of note components sorted by creation date (from new to old)
 
 ### 2.14.3 Profile info
 
+Nested components:
+
 - email input
   - is always disabled (user cannot change email)
+  - show user's email in this field
 - [nickname](#nickname)
 - [old password](#password)
   - should match user's account password
@@ -849,3 +918,21 @@ Displays the list of note components sorted by creation date (from new to old)
       - send the user an email notifying that the data has changed
 
 ### 2.14.4 [Footer](#217-footer)
+
+---
+
+# 2.15 Not Found Page (404)
+
+Nested components:
+
+- static text
+- link to the [Home page](#22-home-page)
+
+---
+
+# 2.16 Service Unavailable Page (503)
+
+Nested components:
+
+- static text
+- link to the [Home page](#22-home-page)
