@@ -316,12 +316,12 @@ Nested components:
 
 - green background
 - timeout:
-  - default timeout - **3000ms** // ??? or 2500 ???
+  - default timeout - **3000ms**
     - autoclose alert after timeout expires
 
 #### Error:
 
-- green background
+- red background
 - timeout:
   - no timeout
     - close alert only on close icon click
@@ -519,6 +519,7 @@ Nested components:
   - if no sorting were selected
     - show default text
   - on select value
+    - display text with selected sorting type
     - selector with sorting options appends
   - sorting types:
     - publish year
@@ -657,6 +658,7 @@ Nested components:
   - if no sorting were selected
     - show default text
   - on select value
+    - display text with selected sorting type
     - selector with sorting options appends
   - sorting types:
     - meeting date
@@ -819,6 +821,7 @@ Nested components:
   - if no sorting were selected
     - show default text
   - on select value
+    - display text with selected sorting type
     - selector with sorting options appends
   - sorting types:
     - publish date
@@ -826,6 +829,10 @@ Nested components:
       - newest - default
       - oldest
     - book author name
+      <br> options:
+      - A-Z - default
+      - Z-A
+    - book title name
       <br> options:
       - A-Z - default
       - Z-A
@@ -927,9 +934,7 @@ Nested components:
 
 ### 2.15.2 static text
 
-### 2.15.3 link to the [Home page](#22-home-page)
-
-### 2.15.4 [Footer](#217-footer)
+### 2.15.3 [Footer](#217-footer)
 
 ---
 
@@ -939,6 +944,4 @@ Nested components:
 
 ### 2.16.2 static text
 
-### 2.16.3 link to the [Home page](#22-home-page)
-
-### 2.16.4 [Footer](#217-footer)
+### 2.16.3 [Footer](#217-footer)
