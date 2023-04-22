@@ -146,7 +146,18 @@ Nested components:
 - **Authorized User**
   - on click
     - Add/Remove this book from favorites.
-    - set button to "Remove from favorites"/"Add to favorites"
+      - if book was previously added to favorites
+        - if backend request respond successfully
+          - remove this book from favorites
+          - change icon to empty state
+        - if backend request failed
+          - display error alert
+      - if book was NOT previously added to favorites
+        - if backend request respond successfully
+          - add this book to favorites
+          - change icon to filled state
+        - if backend request failed
+          - display error alert
 - **Unauthorized User**
   - Open Sign up Page.
 
@@ -222,12 +233,12 @@ Nested components:
   - buttons with available search results per page:
     - 10/20/30
 - if no results found
-  - show static text
+  - don't display this component
 
 #### Pagination
 
 - Should be rendered if count of search results is more then selected [results per page](#results-per-page)
-- Number of pagination items **(results pages)** = _total number of search results_ / _number of [results per page](#results-per-page)_
+- Number of pagination items **(results pages)** = _total number of search results_ divided by _number of [results per page](#results-per-page)_
 - Nested components:
   - first page ("<<") button
     - disabled if **first** results page is opened
@@ -236,7 +247,7 @@ Nested components:
   - previous page ("<") button
     - disabled if **first** results page is opened
     - on click
-      - load **previous** results page
+      - load **previous** (current - 1) results page
   - links of page numbers
     - current page number should be highlighted
     - on click
@@ -244,7 +255,7 @@ Nested components:
   - next page (">") button
     - disabled if **last** results page is opened
     - on click
-      - open **next** results page
+      - open **next** (current + 1) results page
   - last page (">>") button
     - disabled if **last** results page is opened
     - on click
@@ -259,12 +270,13 @@ Nested components:
   - name
   - author
   - description
+  - rates total count
   - rating
     - value from 0 to 5
     - show average rating from all user's ratings of this book
-  - [favorites button](#214-add-to-favoritesremove-from-favorites-button)
+  - [favorites button](#add-to-favoritesremove-from-favorites-button)
   - "View" button
-    - Open [Book Page](#28-book-page)
+    - on click - Open [Book Page](#28-book-page)
 
 #### No results found
 
@@ -325,6 +337,14 @@ Nested components:
 - timeout:
   - no timeout
     - close alert only on close icon click
+
+### 2.1.9 Loader
+
+Shows when any request to server is in progress and waiting to response to display any other elements
+
+Nested components:
+
+- loader icon (spinner)
 
 ---
 
