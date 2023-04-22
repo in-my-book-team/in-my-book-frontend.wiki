@@ -928,7 +928,7 @@ Nested components:
 
 ---
 
-# 2.15 Not Found Page (404)
+## 2.15 Not Found Page (404)
 
 ### 2.15.1 [Header](#211-header)
 
@@ -938,7 +938,7 @@ Nested components:
 
 ---
 
-# 2.16 Service Unavailable Page (503)
+## 2.16 Service Unavailable Page (503)
 
 ### 2.16.1 [Header](#211-header)
 
