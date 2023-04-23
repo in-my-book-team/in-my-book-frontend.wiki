@@ -17,7 +17,9 @@
 
 ### **Available functionality:**
 
-- functionality available to unauthorized users
+- viewing the main page
+- visit the [search books page](#27-search-books-page)
+- visit the [rooms page](#29-search-rooms-page)
 - visit personal profile page
 - edit personal info
 - visit personal notes page (summary)
